@@ -1,0 +1,59 @@
+# Settings for the synthetic dataset: 10,000 simulated patients calibrated on the demo.
+# Everything not listed here comes from demo.yaml.
+#
+# Step 1, generate the data:   python -m src.synthesize --config configs/synthetic.yaml
+# Step 2, train and report:    python -m src.run --config configs/synthetic.yaml
+
+base: demo.yaml
+
+data_root: data/synthetic/mimic-iv-synthetic
+processed_dir: data/processed_synthetic
+reports_dir: reports/synthetic
+
+report:
+  title: Synthetic data report
+  note: "Trained on simulated patients generated from the 100-patient demo. The data holds no more real medical information than those 100 patients, so these scores do not show that a model works on real patients."
+  file: synthetic_report.md
+
+# Hold out this share of patients as a test set that is scored once, after all training.
+test_fraction: 0.2
+# Also score the final models on the real patients in this folder.
+real_eval_root: mimic-iv-clinical-database-demo-2.2
+
+cv:
+  n_splits: 5
+  n_repeats: 2
+  bootstrap_samples: 500
+
+mlp:
+  batch_size: 128
+
+# ---- Generator settings ---------------------------------------------------
+# "measured" values are taken from the demo when the generator runs.
+# The numbers below are ASSUMPTIONS: the demo is too small to measure them.
+synthetic:
+  n_patients: 10000
+  source_root: mimic-iv-clinical-database-demo-2.2
+  seed: 42
+  time_warp_sd: 0.25          # how much a template's visit timeline is stretched or squeezed
+  egfr_jitter_sd: 10          # spread added to the template's kidney function level
+  flag_flip_probability: 0.05 # chance each condition differs from the template
+  egfr_slope:                 # yearly change in eGFR (mL/min/1.73 m2 per year)
+    baseline: -1.0
+    diabetes: -1.5
+    hypertension: -1.0
+    low_egfr: -1.5            # extra decline when the starting eGFR is below 60
+    sd: 2.5
+    rapid_fraction: 0.08      # share of patients who decline fast
+    rapid_extra: [6, 15]      # their extra yearly decline, drawn uniformly from this range
+  aki:
+    probability_with_history: 0.45   # chance per admission, template has an AKI code
+    probability_without: 0.05
+    egfr_factor: [0.40, 0.75]        # eGFR is multiplied by this during an AKI admission
+  creatinine_noise_sd: 0.07          # measurement noise, on the log scale
+  coding:
+    ckd_coder_probability: 0.75      # share of patients whose CKD gets coded at all (15 of 20 in the demo)
+    code_probability: 0.85           # chance a known condition is coded at a given admission
+    unspecified_ckd_probability: 0.2
+    dialysis_code_probability: 0.7
+    diabetic_ckd_probability: 0.4

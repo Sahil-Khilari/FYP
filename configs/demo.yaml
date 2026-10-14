@@ -1,0 +1,104 @@
+# Settings for the MIMIC-IV v2.2 demo run.
+# To move to the full dataset, copy this file and change data_root (plan.md section 12).
+
+data_root: mimic-iv-clinical-database-demo-2.2
+processed_dir: data/processed
+reports_dir: reports
+
+report:
+  title: Demo pipeline report
+  note: "100 patients, pipeline test only. These results do not generalize and are not evidence that a model works."
+  file: demo_report.md
+seed: 42
+
+# ---- Labs (itemid in hosp/labevents) -------------------------------------
+creatinine_itemid: 50912
+creatinine_valid_range: [0.05, 25.0]   # mg/dL; values outside are treated as missing
+urine_protein_itemid: 51492
+
+labs:
+  creatinine: 50912
+  bun: 51006
+  potassium: 50971
+  sodium: 50983
+  chloride: 50902
+  bicarbonate: 50882
+  anion_gap: 50868
+  hemoglobin: 51222
+  hematocrit: 51221
+  glucose: 50931
+  phosphate: 50970
+  calcium: 50893
+  albumin: 50862
+  hba1c: 50852
+
+lab_stats: [first, last, min, max, mean, count, slope]
+
+# ---- Diagnosis code prefixes (codes are stored without the dot) ----------
+codes:
+  ckd:
+    9: ["585", "403", "404"]
+    10: ["N18", "I12", "I13", "E1022", "E1122"]
+  esrd:
+    9: ["5856", "V4511"]
+    10: ["N186", "Z992"]
+  # Comorbidity flags used as features
+  hypertension:
+    9: ["401", "402", "403", "404", "405"]
+    10: ["I10", "I11", "I12", "I13", "I15", "I16"]
+  diabetes:
+    9: ["250"]
+    10: ["E08", "E09", "E10", "E11", "E13"]
+  heart_failure:
+    9: ["428"]
+    10: ["I50"]
+  cardiovascular:
+    9: ["410", "411", "412", "413", "414", "430", "431", "432", "433", "434", "435", "436", "437", "438"]
+    10: ["I20", "I21", "I22", "I23", "I24", "I25", "I60", "I61", "I62", "I63", "I64", "I65", "I66", "I67", "I68", "I69"]
+  aki:
+    9: ["584"]
+    10: ["N17"]
+
+comorbidity_flags: [hypertension, diabetes, heart_failure, cardiovascular, aki]
+
+# ---- Medicine flags (regular expressions matched on prescriptions.drug) --
+medications:
+  acei_arb: "pril|sartan"
+  diuretic: "furosemide|torsemide|bumetanide|hydrochlorothiazide|chlorthalidone|metolazone|spironolactone"
+  sglt2: "gliflozin"
+  nsaid: "ibuprofen|naproxen|ketorolac|indomethacin|diclofenac|celecoxib|meloxicam"
+
+# ---- Label rules (plan.md section 5) --------------------------------------
+labels:
+  egfr_ckd_threshold: 60
+  ckd_persistence_days: 90
+  onset:
+    horizon_days: 365
+  progression:
+    horizon_days: 365
+    min_followup_days: 180
+    baseline_window_days: 365
+    egfr_drop_fraction: 0.40
+    confirm_gap_days: 30
+
+# ---- Cross-validation -----------------------------------------------------
+cv:
+  n_splits: 5      # lowered automatically when the smallest class is smaller than this
+  n_repeats: 10
+  bootstrap_samples: 1000
+
+# ---- ReLU network (smoke test only) --------------------------------------
+mlp:
+  hidden: [32, 16]
+  dropout: 0.3
+  lr: 0.001
+  weight_decay: 0.0001
+  max_epochs: 300
+  patience: 30
+  val_fraction: 0.2
+  fixed_epochs: 100   # used when the training fold is too small for a validation split
+
+xgboost:
+  n_estimators: 100
+  max_depth: 2
+  learning_rate: 0.1

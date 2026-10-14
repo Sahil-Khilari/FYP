@@ -1,0 +1,5 @@
+data/
+__pycache__/
+mimic-iv-clinical-database-demo*/
+*.crdownload
+*.pyc

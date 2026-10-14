@@ -1,0 +1,8 @@
+pandas
+numpy
+scikit-learn
+xgboost
+pyyaml
+# CPU-only PyTorch: pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch
+matplotlib
