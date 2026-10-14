@@ -17,6 +17,7 @@ built from. Yearly decline, AKI rates and coding rates are assumptions set in
 the config, because 100 patients are too few to measure them.
 """
 import argparse
+import gzip
 
 import numpy as np
 import pandas as pd
@@ -29,6 +30,11 @@ from .labels import build_egfr, code_mask, timed_diagnoses
 COMORBIDITIES = ["hypertension", "diabetes", "heart_failure", "cardiovascular"]
 DX_CODE = {"hypertension": "I10", "diabetes": "E119", "heart_failure": "I509", "cardiovascular": "I2510"}
 RX_DRUG = {"acei_arb": "Lisinopril", "diuretic": "Furosemide", "sglt2": "Empagliflozin", "nsaid": "Ibuprofen"}
+# The same codes in ICD-9. Real MIMIC-IV switches from ICD-9 to ICD-10 in late 2015.
+ICD9 = {
+    "N183": "5853", "N184": "5854", "N186": "5856", "N189": "5859", "Z992": "V4511", "N179": "5849",
+    "I10": "4019", "I129": "40390", "E119": "25000", "E1122": "25040", "I509": "4280", "I2510": "41401",
+}
 EGFR_BANDS = [30, 60]  # urine protein depends on which side of these the eGFR is
 URINE_LEVELS = 6
 DAY = 86400
@@ -46,6 +52,12 @@ def creatinine_from_egfr(egfr, age, female):
 def _design(egfr, age, female, diabetes, hypertension, heart_failure):
     """Inputs of the per-lab regression."""
     return np.column_stack([np.ones(len(egfr)), np.log(egfr), age, female, diabetes, hypertension, heart_failure])
+
+
+def _predict(beta, egfr, age, female, diabetes, hypertension, heart_failure):
+    """The per-lab regression applied without building the full input matrix, which saves memory at scale."""
+    return (beta[0] + beta[1] * np.log(egfr) + beta[2] * age + beta[3] * female
+            + beta[4] * diabetes + beta[5] * hypertension + beta[6] * heart_failure)
 
 
 # ---------------------------------------------------------------------------
@@ -242,8 +254,12 @@ def _chronic_egfr(person, pid, offset_days):
     return np.clip(person["base"][pid] + person["slope"][pid] * years, 3, 150)
 
 
-def generate(templates, lab_models, urine_probs, cfg, rng):
-    """Return the synthetic tables, keyed by their MIMIC-IV file name."""
+def generate(templates, lab_models, urine_probs, cfg, rng, write_labs):
+    """Return the synthetic tables, keyed by their MIMIC-IV file name.
+
+    Lab results are by far the largest table, so they are not returned: each lab
+    is handed to `write_labs` as soon as it is made and written straight to disk.
+    """
     s = cfg["synthetic"]
     coding = s["coding"]
     n = s["n_patients"]
@@ -283,36 +299,36 @@ def generate(templates, lab_models, urine_probs, cfg, rng):
     draw_hadm[draw["adm"] < 0] = pd.NA
 
     def lab_frame(mask, itemid, values, unit):
+        # `value` holds the same number as `valuenum`; both are written with one decimal.
         values = np.round(values, 1)
         return pd.DataFrame({
             "subject_id": subject_id[d_pid[mask]], "hadm_id": draw_hadm[mask], "itemid": itemid,
-            "charttime": charttime[mask], "value": pd.Series(values).map("{:.1f}".format).to_numpy(),
-            "valuenum": values, "valueuom": unit, "comments": pd.NA,
+            "charttime": charttime[mask], "value": values, "valuenum": values, "valueuom": unit, "comments": None,
         })
 
     everything = np.ones(len(d_pid), dtype=bool)
-    lab_parts = [lab_frame(everything, cfg["creatinine_itemid"], np.maximum(creatinine, 0.2), "mg/dL")]
-    X = _design(observed, age_then, female, person["diabetes"][d_pid], person["hypertension"][d_pid],
-                person["heart_failure"][d_pid])
+    write_labs(lab_frame(everything, cfg["creatinine_itemid"], np.maximum(creatinine, 0.2), "mg/dL"))
     for j, model in enumerate(lab_models.values()):
         mask = rng.random(len(d_pid)) < lab_ratio[d_pid, j]
-        patient_effect = rng.normal(0, model["between_sd"], n)[d_pid[mask]]
-        values = X[mask] @ model["beta"] + patient_effect + rng.normal(0, model["within_sd"], mask.sum())
-        lab_parts.append(lab_frame(mask, model["itemid"], np.clip(values, model["low"], model["high"]), model["unit"]))
+        p = d_pid[mask]
+        patient_effect = rng.normal(0, model["between_sd"], n)[p]
+        values = (_predict(model["beta"], observed[mask], age_then[mask], female[mask], person["diabetes"][p],
+                           person["hypertension"][p], person["heart_failure"][p])
+                  + patient_effect + rng.normal(0, model["within_sd"], mask.sum()))
+        write_labs(lab_frame(mask, model["itemid"], np.clip(values, model["low"], model["high"]), model["unit"]))
 
     # ---- Urine protein, written the way MIMIC-IV writes it -----------------
     u_pid = urine["pid"].astype(int)
     band = np.digitize(_chronic_egfr(person, u_pid, urine["offset"]), EGFR_BANDS)
     level = (rng.random(len(u_pid))[:, None] > np.cumsum(urine_probs[band], axis=1)).sum(axis=1)
     amount = np.select([level == 2, level == 3, level == 4], [30.0, 100.0, 300.0], default=np.nan)
-    lab_parts.append(pd.DataFrame({
+    write_labs(pd.DataFrame({
         "subject_id": subject_id[u_pid], "hadm_id": pd.array([pd.NA] * len(u_pid), dtype="Int64"),
         "itemid": cfg["urine_protein_itemid"], "charttime": _timestamps(base_seconds, u_pid, urine["offset"]),
         "value": np.select([level == 5, level >= 2], [">300", pd.Series(amount).map("{:.0f}".format)], default=None),
         "valuenum": amount, "valueuom": "mg/dL",
         "comments": np.select([level == 0, level == 1], ["NEG.", "TR."], default=None),
     }))
-    labevents = pd.concat(lab_parts, ignore_index=True)
 
     # ---- Diagnosis codes, one batch per admission --------------------------
     egfr_at_discharge = _chronic_egfr(person, a_pid, adm_end)
@@ -343,7 +359,15 @@ def generate(templates, lab_models, urine_probs, cfg, rng):
         for mask, code in dx_parts
     ], ignore_index=True).sort_values("hadm_id", kind="stable")
     diagnoses.insert(2, "seq_num", diagnoses.groupby("hadm_id").cumcount() + 1)
-    diagnoses["icd_version"] = 10
+
+    # Each patient switches from ICD-9 to ICD-10 at a random point, as the hospital did in 2015,
+    # so some patients are all ICD-9, some all ICD-10, and some have both.
+    spread = s["icd9_switch_spread_days"]
+    switch = rng.uniform(-spread, spread, n)
+    adm_version = np.where(adm["start"] < switch[a_pid], 9, 10)
+    version = adm_version[diagnoses["hadm_id"].to_numpy() - hadm_id[0]]
+    diagnoses["icd_code"] = np.where(version == 9, diagnoses["icd_code"].map(ICD9), diagnoses["icd_code"])
+    diagnoses["icd_version"] = version
 
     # ---- Body measurements: the template's rows, shifted and jittered ------
     o_pid = omr["pid"].astype(int)
@@ -382,7 +406,7 @@ def generate(templates, lab_models, urine_probs, cfg, rng):
 
     return {
         "hosp/patients": patients, "hosp/admissions": admissions, "hosp/diagnoses_icd": diagnoses,
-        "hosp/labevents": labevents, "hosp/omr": omr_table, "hosp/prescriptions": prescriptions,
+        "hosp/omr": omr_table, "hosp/prescriptions": prescriptions,
         "icu/icustays": icustays,
     }
 
@@ -402,9 +426,20 @@ def main():
     urine_probs = fit_urine_model(tables, egfr, source_cfg)
     print(f"Calibrated on {len(templates)} real patients and {len(lab_models)} lab regressions")
 
-    synthetic = generate(templates, lab_models, urine_probs, cfg, np.random.default_rng(s["seed"]))
-
     out_root = PROJECT_ROOT / cfg["data_root"]
+    lab_path = out_root / "hosp" / "labevents.csv.gz"
+    lab_path.parent.mkdir(parents=True, exist_ok=True)
+    n_lab_rows = 0
+    with gzip.open(lab_path, "wt", compresslevel=1, newline="") as lab_file:
+        def write_labs(frame):
+            nonlocal n_lab_rows
+            frame.to_csv(lab_file, index=False, header=n_lab_rows == 0, float_format="%.1f",
+                         date_format="%Y-%m-%d %H:%M:%S")
+            n_lab_rows += len(frame)
+
+        synthetic = generate(templates, lab_models, urine_probs, cfg, np.random.default_rng(s["seed"]), write_labs)
+    print(f"hosp/labevents: {n_lab_rows:,} rows")
+
     for name, table in synthetic.items():
         path = out_root / f"{name}.csv.gz"
         path.parent.mkdir(parents=True, exist_ok=True)

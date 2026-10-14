@@ -2,7 +2,7 @@
 
 A running summary of where this project stands, what has been decided, and what comes next. Read this first when picking the project up on another device or in a new Claude session.
 
-Last updated: 2026-10-14
+Last updated: 2026-10-15
 
 ---
 
@@ -122,3 +122,30 @@ python -m src.run --config configs/synthetic.yaml         # train on synthetic (
 - Never commit MIMIC-IV data or anything derived per patient. `data/` and the demo folder are in `.gitignore`.
 - Never paste MIMIC-IV patient rows into an online AI service; the data use agreement restricts it. Code, column names and summary numbers are fine.
 - Keep explanations simple: the project owner is a beginner in machine learning.
+
+---
+
+## 9. Updates (2026-10-15)
+
+### Larger simulated cohort
+- `configs/synthetic_40k.yaml`: 40,000 simulated patients (11.7 million lab results), now with an ICD-9 / ICD-10 mix. Full run: about 1.5 minutes, 1.6 GB RAM.
+- Lab loading is now memory-efficient (`src/ingest.py`), needed for the real `labevents` file too.
+
+### Tuning (`src/tune.py`, results in `reports/synthetic_40k/tuning/`)
+- Optuna search for F1 on onset and progression, with the decision threshold chosen on development data only.
+- Test F1 after tuning: onset 0.737 (XGBoost), progression 0.570 (XGBoost). The 0.90 target was not reached; part of each outcome is random and happens after the prediction time.
+
+### Project report
+- `Project_Report_CKD_Prediction_v2.docx` / `.pdf`: 82 pages, results from the 40,000-patient cohort, labelled as simulated from the MIMIC-IV schema and distributions. Only names, roll numbers and the guide are still blank.
+
+### Web dashboard (`frontend/`)
+- React + TypeScript app, originally built separately in `Desktop/CKD-UI` (left untouched). Deployed at https://ckd-assessment.vercel.app (Vercel project `ckd-assessment`; it has not been redeployed with this version).
+- Runs the trained ReLU networks in the browser, with no server. `python -m src.export_frontend --config configs/synthetic_40k.yaml` exports the models, metrics and figures.
+- The app uses "app models": the same ReLU networks trained only on what the form collects. Test ROC-AUC: stage 0.891, onset 0.935, progression 0.805.
+- `npm run verify:model` checks the browser predictions against Python (largest difference about 0.0000007).
+- New Model Performance page with every model's test results and charts.
+- To redeploy from GitHub, set the Vercel root directory to `frontend`.
+
+### Things to know before a demo
+- Risk factors come from the model, so some can look counter-intuitive. For example, answering "No" to cardiovascular disease can slightly raise the estimated progression risk, because the simulated data has no real link between the two.
+- Leaving many optional lab values empty makes the risk unreliable (it falls towards 0%); the app shows a warning when values are missing.

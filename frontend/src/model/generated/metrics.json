@@ -1,0 +1,286 @@
+{
+ "tasks": {
+  "A_stage": {
+   "patients": 10168,
+   "development": 8134,
+   "test": 2034,
+   "class_counts": {
+    "mild (G1-G2)": 2233,
+    "moderate (G3)": 4751,
+    "severe (G4-G5)": 3184
+   },
+   "features": 112,
+   "results": [
+    {
+     "model": "majority_dummy",
+     "version": "default",
+     "cutoff": 0.5,
+     "accuracy": 0.4670599803343166,
+     "precision": 0.15568666011143886,
+     "recall": 0.3333333333333333,
+     "f1": 0.21224307417336907,
+     "roc_auc": 0.5,
+     "pr_auc": 0.3333333333333333,
+     "brier": 0.6354796374401241,
+     "quadratic_kappa": 0.0
+    },
+    {
+     "model": "naive_bayes",
+     "version": "default",
+     "cutoff": 0.5,
+     "accuracy": 0.516715830875123,
+     "precision": 0.5867919214630253,
+     "recall": 0.5715216662252036,
+     "f1": 0.5234227877976573,
+     "roc_auc": 0.7785947552185779,
+     "pr_auc": 0.6390118020645922,
+     "brier": 0.9340453484095212,
+     "quadratic_kappa": 0.4243823381086823
+    },
+    {
+     "model": "xgboost",
+     "version": "default",
+     "cutoff": 0.5,
+     "accuracy": 0.7748279252704031,
+     "precision": 0.7710290955855529,
+     "recall": 0.7859378921527581,
+     "f1": 0.7772186996335698,
+     "roc_auc": 0.9213318770150671,
+     "pr_auc": 0.86332001390574,
+     "brier": 0.3159711872242866,
+     "quadratic_kappa": 0.7848429644055037
+    },
+    {
+     "model": "relu_mlp",
+     "version": "default",
+     "cutoff": 0.5,
+     "accuracy": 0.7753195673549655,
+     "precision": 0.7689304776737438,
+     "recall": 0.7961543433774346,
+     "f1": 0.7781786824667676,
+     "roc_auc": 0.9241704959951947,
+     "pr_auc": 0.8646898330223198,
+     "brier": 0.31130182669310064,
+     "quadratic_kappa": 0.791001750899786
+    },
+    {
+     "model": "relu_mlp",
+     "version": "app",
+     "cutoff": 0.5,
+     "accuracy": 0.7281219272369714,
+     "precision": 0.723510491673779,
+     "recall": 0.7494735375696168,
+     "f1": 0.7331903493598685,
+     "roc_auc": 0.8912501352897891,
+     "pr_auc": 0.8058631318064077,
+     "brier": 0.37190219817000847,
+     "quadratic_kappa": 0.7389895199391676
+    }
+   ]
+  },
+  "B_onset": {
+   "patients": 8240,
+   "development": 6592,
+   "test": 1648,
+   "class_counts": {
+    "no CKD": 7659,
+    "develops CKD": 581
+   },
+   "features": 127,
+   "results": [
+    {
+     "model": "majority_dummy",
+     "version": "default",
+     "cutoff": 0.5,
+     "accuracy": 0.9296116504854369,
+     "precision": 0.0,
+     "recall": 0.0,
+     "specificity": 1.0,
+     "f1": 0.0,
+     "roc_auc": 0.5,
+     "pr_auc": 0.0703883495145631,
+     "brier": 0.06543385277977426
+    },
+    {
+     "model": "naive_bayes",
+     "version": "default",
+     "cutoff": 0.5,
+     "accuracy": 0.30097087378640774,
+     "precision": 0.0914826498422713,
+     "recall": 1.0,
+     "specificity": 0.24804177545691905,
+     "f1": 0.1676300578034682,
+     "roc_auc": 0.6269582245430809,
+     "pr_auc": 0.09213661636219221,
+     "brier": 0.6990096868719364
+    },
+    {
+     "model": "xgboost",
+     "version": "default",
+     "cutoff": 0.5,
+     "accuracy": 0.8950242718446602,
+     "precision": 0.39245283018867927,
+     "recall": 0.896551724137931,
+     "specificity": 0.8949086161879896,
+     "f1": 0.5459317585301837,
+     "roc_auc": 0.9707532411992438,
+     "pr_auc": 0.7346108100343709,
+     "brier": 0.06625962257385254
+    },
+    {
+     "model": "relu_mlp",
+     "version": "default",
+     "cutoff": 0.5,
+     "accuracy": 0.8822815533980582,
+     "precision": 0.3626760563380282,
+     "recall": 0.8879310344827587,
+     "specificity": 0.8818537859007833,
+     "f1": 0.515,
+     "roc_auc": 0.9563225893580625,
+     "pr_auc": 0.7115295653103716,
+     "brier": 0.07925053685903549
+    },
+    {
+     "model": "xgboost",
+     "version": "tuned",
+     "cutoff": 0.607568621635437,
+     "f1": 0.7368421052631579,
+     "precision": 0.6946564885496184,
+     "recall": 0.7844827586206896,
+     "specificity": 0.9738903394255874,
+     "accuracy": 0.9605582524271845,
+     "roc_auc": 0.9790447465562259,
+     "pr_auc": 0.8280264199307412
+    },
+    {
+     "model": "relu_mlp",
+     "version": "tuned",
+     "cutoff": 0.3299908936023712,
+     "f1": 0.6443514644351465,
+     "precision": 0.6260162601626016,
+     "recall": 0.6637931034482759,
+     "specificity": 0.9699738903394256,
+     "accuracy": 0.9484223300970874,
+     "roc_auc": 0.9616064193751688,
+     "pr_auc": 0.7414458821222032
+    },
+    {
+     "model": "relu_mlp",
+     "version": "app",
+     "cutoff": 0.31461599469184875,
+     "f1": 0.575107296137339,
+     "precision": 0.5726495726495726,
+     "recall": 0.5775862068965517,
+     "specificity": 0.9673629242819843,
+     "accuracy": 0.9399271844660194,
+     "roc_auc": 0.9348665256144774,
+     "pr_auc": 0.5446008910238158
+    }
+   ]
+  },
+  "C_progression": {
+   "patients": 4347,
+   "development": 3477,
+   "test": 870,
+   "class_counts": {
+    "stable": 3547,
+    "progressed": 800
+   },
+   "features": 127,
+   "results": [
+    {
+     "model": "majority_dummy",
+     "version": "default",
+     "cutoff": 0.5,
+     "accuracy": 0.8160919540229885,
+     "precision": 0.0,
+     "recall": 0.0,
+     "specificity": 1.0,
+     "f1": 0.0,
+     "roc_auc": 0.5,
+     "pr_auc": 0.1839080459770115,
+     "brier": 0.1500859017807034
+    },
+    {
+     "model": "naive_bayes",
+     "version": "default",
+     "cutoff": 0.5,
+     "accuracy": 0.28390804597701147,
+     "precision": 0.20358514724711907,
+     "recall": 0.99375,
+     "specificity": 0.12394366197183099,
+     "f1": 0.3379383634431456,
+     "roc_auc": 0.558794014084507,
+     "pr_auc": 0.2034621653641809,
+     "brier": 0.7160919540229885
+    },
+    {
+     "model": "xgboost",
+     "version": "default",
+     "cutoff": 0.5,
+     "accuracy": 0.7931034482758621,
+     "precision": 0.4537037037037037,
+     "recall": 0.6125,
+     "specificity": 0.8338028169014085,
+     "f1": 0.5212765957446809,
+     "roc_auc": 0.8347887323943661,
+     "pr_auc": 0.5736712550939997,
+     "brier": 0.14379096031188965
+    },
+    {
+     "model": "relu_mlp",
+     "version": "default",
+     "cutoff": 0.5,
+     "accuracy": 0.771264367816092,
+     "precision": 0.4155844155844156,
+     "recall": 0.6,
+     "specificity": 0.8098591549295775,
+     "f1": 0.49104859335038364,
+     "roc_auc": 0.8034947183098591,
+     "pr_auc": 0.5053757009130384,
+     "brier": 0.15397147834300995
+    },
+    {
+     "model": "xgboost",
+     "version": "tuned",
+     "cutoff": 0.48812392354011536,
+     "f1": 0.5704918032786885,
+     "precision": 0.6,
+     "recall": 0.54375,
+     "specificity": 0.9183098591549296,
+     "accuracy": 0.8494252873563218,
+     "roc_auc": 0.8608978873239437,
+     "pr_auc": 0.6142753942176731
+    },
+    {
+     "model": "relu_mlp",
+     "version": "tuned",
+     "cutoff": 0.3218472898006439,
+     "f1": 0.5478547854785478,
+     "precision": 0.5804195804195804,
+     "recall": 0.51875,
+     "specificity": 0.9154929577464789,
+     "accuracy": 0.8425287356321839,
+     "roc_auc": 0.816637323943662,
+     "pr_auc": 0.54845053354206
+    },
+    {
+     "model": "relu_mlp",
+     "version": "app",
+     "cutoff": 0.3384765684604645,
+     "f1": 0.5209003215434084,
+     "precision": 0.5364238410596026,
+     "recall": 0.50625,
+     "specificity": 0.9014084507042254,
+     "accuracy": 0.828735632183908,
+     "roc_auc": 0.8051672535211267,
+     "pr_auc": 0.48285755360546023
+    }
+   ]
+  }
+ },
+ "cohort": {
+  "description": "Cohort of 40,000 patients simulated from the MIMIC-IV schema and distributions",
+  "patients": 40000
+ }
+}

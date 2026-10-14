@@ -16,18 +16,22 @@ from xgboost import XGBClassifier
 
 
 class ReluNet(nn.Module):
-    """input -> Linear -> ReLU -> Dropout -> Linear -> ReLU -> output head."""
+    """input -> [Linear -> ReLU -> Dropout] per hidden layer -> output head.
+
+    Dropout follows every hidden layer except the last. With hidden=[32, 16] this is
+    input -> Linear(32) -> ReLU -> Dropout -> Linear(16) -> ReLU -> output.
+    """
 
     def __init__(self, n_features, n_outputs, hidden, dropout):
         super().__init__()
-        self.layers = nn.Sequential(
-            nn.Linear(n_features, hidden[0]),
-            nn.ReLU(),
-            nn.Dropout(dropout),
-            nn.Linear(hidden[0], hidden[1]),
-            nn.ReLU(),
-            nn.Linear(hidden[1], n_outputs),
-        )
+        layers, width = [], n_features
+        for i, size in enumerate(hidden):
+            layers += [nn.Linear(width, size), nn.ReLU()]
+            if i < len(hidden) - 1:
+                layers.append(nn.Dropout(dropout))
+            width = size
+        layers.append(nn.Linear(width, n_outputs))
+        self.layers = nn.Sequential(*layers)
 
     def forward(self, x):
         return self.layers(x)
@@ -44,6 +48,11 @@ class ReluMLPClassifier:
         self.val_losses = []  # stays empty when the fold is too small for a validation split
 
     def _loss_fn(self, y):
+        if not self.cfg.get("class_weighting", True):
+            if self.n_classes == 2:
+                bce = nn.BCEWithLogitsLoss()
+                return lambda logits, target: bce(logits.squeeze(1), target.float())
+            return nn.CrossEntropyLoss()
         if self.n_classes == 2:
             n_pos = max(int((y == 1).sum()), 1)
             pos_weight = torch.tensor([(y == 0).sum() / n_pos], dtype=torch.float32)

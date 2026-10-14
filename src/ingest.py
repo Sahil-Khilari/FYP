@@ -11,25 +11,36 @@ def load_table(data_root, name, usecols=None, parse_dates=None, dtype=None):
 
 
 def load_labs(data_root, itemids, chunksize=1_000_000):
-    """Load only the wanted lab items from hosp/labevents.
+    """Load only the wanted lab items from hosp/labevents, kept as small as possible in memory.
 
     The file is read in chunks and filtered as it goes, so the same code works
-    on the full dataset, where labevents has about 118 million rows.
+    on the full dataset, where labevents has over 100 million rows.
+
+    To save memory, a result that has a number keeps only the number: its text
+    columns are emptied, because the pipeline only reads text when there is no
+    number (urine protein written as "NEG" or "TR"). The text columns are then
+    stored as categories, which cost about one byte per row.
     """
     path = Path(data_root) / "hosp" / "labevents.csv.gz"
-    cols = ["subject_id", "hadm_id", "itemid", "charttime", "value", "valuenum", "valueuom", "comments"]
+    cols = ["subject_id", "itemid", "charttime", "value", "valuenum", "valueuom", "comments"]
     itemids = set(itemids)
     parts = []
     reader = pd.read_csv(
         path,
         usecols=cols,
-        dtype={"value": "string", "valueuom": "string", "comments": "string", "hadm_id": "Int64"},
+        dtype={"subject_id": "int32", "itemid": "int32", "valuenum": "float64",
+               "value": "object", "valueuom": "object", "comments": "object"},
         parse_dates=["charttime"],
         chunksize=chunksize,
     )
     for chunk in reader:
-        parts.append(chunk[chunk["itemid"].isin(itemids)])
-    return pd.concat(parts, ignore_index=True)
+        chunk = chunk[chunk["itemid"].isin(itemids)].copy()
+        chunk.loc[chunk["valuenum"].notna(), ["value", "comments"]] = None
+        parts.append(chunk)
+    labs = pd.concat(parts, ignore_index=True)
+    for col in ["value", "valueuom", "comments"]:
+        labs[col] = labs[col].astype("category")
+    return labs
 
 
 def load_all(cfg):

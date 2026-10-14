@@ -1,0 +1,17 @@
+# 40,000 synthetic patients. Everything not listed here comes from synthetic.yaml.
+#
+# Step 1, generate the data:   python -m src.synthesize --config configs/synthetic_40k.yaml
+# Step 2, train and report:    python -m src.run --config configs/synthetic_40k.yaml
+
+base: synthetic.yaml
+
+data_root: data/synthetic_40k/mimic-iv-synthetic
+processed_dir: data/processed_synthetic_40k
+reports_dir: reports/synthetic_40k
+
+report:
+  title: Synthetic data report (40,000 patients)
+  file: synthetic_40k_report.md
+
+synthetic:
+  n_patients: 40000

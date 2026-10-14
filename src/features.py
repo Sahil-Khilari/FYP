@@ -69,7 +69,7 @@ def urine_protein_level(rows):
         index=rows.index,
     )
     # Non-numeric results are written in `value`, or in `comments` when `value` is empty.
-    text = rows["value"].fillna(rows["comments"]).str.upper().fillna("")
+    text = rows["value"].astype("string").fillna(rows["comments"].astype("string")).str.upper().fillna("")
     level[num.isna() & text.str.startswith("NEG")] = 0
     level[num.isna() & text.str.startswith("TR")] = 1
     level[num.isna() & text.str.startswith(">")] = 5

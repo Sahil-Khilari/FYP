@@ -51,9 +51,22 @@ synthetic:
     probability_without: 0.05
     egfr_factor: [0.40, 0.75]        # eGFR is multiplied by this during an AKI admission
   creatinine_noise_sd: 0.07          # measurement noise, on the log scale
+  icd9_switch_spread_days: 3650      # each patient switches from ICD-9 to ICD-10 at a random day within this many days of their first admission
   coding:
     ckd_coder_probability: 0.75      # share of patients whose CKD gets coded at all (15 of 20 in the demo)
     code_probability: 0.85           # chance a known condition is coded at a given admission
     unspecified_ckd_probability: 0.2
     dialysis_code_probability: 0.7
     diabetic_ckd_probability: 0.4
+
+# ---- Hyperparameter tuning (python -m src.tune) ----------------------------
+tuning:
+  tasks: [B_onset, C_progression]
+  xgboost:
+    n_trials: 60
+    cv_folds: 5
+    timeout_minutes: 25
+  relu_mlp:
+    n_trials: 30
+    cv_folds: 3
+    timeout_minutes: 25

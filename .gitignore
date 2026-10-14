@@ -1,5 +1,9 @@
-data/
+# Patient-level and generated datasets (top-level folder only; frontend/src/data is source code)
+/data/
 __pycache__/
 mimic-iv-clinical-database-demo*/
 *.crdownload
 *.pyc
+
+# College report template: its embedded logo image is a screenshot of a third party's email inbox
+B.E SEM VIII_Project report format 2026-27.docx
