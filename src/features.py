@@ -153,9 +153,10 @@ def build_features(tables, egfr, cohort, cfg, include_creatinine=True):
         urine_protein_features(tables["labs"], cohort, cfg),
         omr_features(tables["omr"], cohort),
         comorbidity_features(tables["diagnoses"], tables["admissions"], cohort, cfg),
-        medication_features(tables["prescriptions"], cohort, cfg),
         utilization_features(tables["admissions"], tables["icustays"], cohort),
     ]
+    if tables.get("prescriptions") is not None:  # optional table
+        parts.insert(-1, medication_features(tables["prescriptions"], cohort, cfg))
     features = pd.concat(parts, axis=1)
     assert len(features) == len(cohort) and features.index.is_unique, "feature table must have one row per patient"
     return features

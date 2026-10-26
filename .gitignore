@@ -1,9 +1,38 @@
 # Patient-level and generated datasets (top-level folder only; frontend/src/data is source code)
 /data/
 __pycache__/
-mimic-iv-clinical-database-demo*/
 *.crdownload
 *.pyc
 
 # College report template: its embedded logo image is a screenshot of a third party's email inbox
 B.E SEM VIII_Project report format 2026-27.docx
+
+# Saved model checkpoints (trained on patient data: keep local)
+/models/
+
+# Local Python environment
+.venv/
+
+# Safety net: never commit raw MIMIC-IV tables, wherever they end up
+*.csv.gz
+# ...except the openly licensed MIMIC-IV demo (ODbL), which is committed
+!mimic-iv-clinical-database-demo-2.2/**
+labevents.csv
+patients.csv
+admissions.csv
+diagnoses_icd.csv
+omr.csv
+prescriptions.csv
+icustays.csv
+d_labitems.csv
+
+# Test fixtures exported from real MIMIC-IV patients (feature rows): local only, used by the backend tests
+backend/model/fixtures.json
+
+# RenalSense database (user accounts and assessments) and Python caches
+backend/data/
+.pytest_cache/
+
+# Project report / black book documents: kept local
+Project_Report_RenalSense_BlackBook.*
+RenalSense_Meeting_Brief.pdf

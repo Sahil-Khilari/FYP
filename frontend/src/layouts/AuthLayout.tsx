@@ -1,8 +1,18 @@
-import { Outlet } from "react-router-dom";
+import { Suspense } from "react";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { ShieldCheck, Stethoscope } from "lucide-react";
 import { DarkModeToggle } from "../components/ui/DarkModeToggle";
+import { PageLoader } from "../components/ui/PageLoader";
+import { useAuth } from "../auth/session";
+import { paths } from "../routes/paths";
 
 export function AuthLayout() {
+  const { status } = useAuth();
+  const location = useLocation();
+  // Signed-in users skip the login and sign-up pages (a password reset link still works).
+  if (status === "loading") return <PageLoader />;
+  if (status === "signed_in" && location.pathname !== paths.resetPassword) return <Navigate to={paths.dashboard} replace />;
+
   return (
     <div className="relative flex min-h-screen bg-surface">
       <div className="absolute right-4 top-4 z-10 sm:right-6 sm:top-6">
@@ -19,7 +29,7 @@ export function AuthLayout() {
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/15">
             <Stethoscope className="h-5 w-5" />
           </div>
-          <span className="font-display text-lg font-bold">CKD Assessment</span>
+          <span className="font-display text-lg font-bold">RenalSense</span>
         </div>
 
         <div className="max-w-md">
@@ -32,7 +42,7 @@ export function AuthLayout() {
           </p>
           <div className="mt-8 flex items-center gap-2 rounded-lg bg-white/10 px-4 py-3 text-sm">
             <ShieldCheck className="h-4 w-4 shrink-0" />
-            Your medical data is only ever visible to you.
+            Your account and assessments are visible only to you.
           </div>
         </div>
 
@@ -50,9 +60,11 @@ export function AuthLayout() {
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-forest-700 text-white dark:bg-forest-500">
               <Stethoscope className="h-5 w-5" />
             </div>
-            <span className="font-display text-lg font-bold text-ink-900">CKD Assessment</span>
+            <span className="font-display text-lg font-bold text-ink-900">RenalSense</span>
           </div>
-          <Outlet />
+          <Suspense fallback={<PageLoader inline />}>
+            <Outlet />
+          </Suspense>
         </div>
       </div>
     </div>

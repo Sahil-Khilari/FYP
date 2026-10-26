@@ -1,0 +1,742 @@
+{
+ "patients": {
+  "1": [
+   [
+    "2025-01-10",
+    95
+   ],
+   [
+    "2025-03-15",
+    90
+   ],
+   [
+    "2025-08-01",
+    84
+   ],
+   [
+    "2026-02-20",
+    70
+   ]
+  ],
+  "2": [
+   [
+    "2024-01-01",
+    50
+   ],
+   [
+    "2024-01-31",
+    48
+   ],
+   [
+    "2025-01-30",
+    41
+   ]
+  ],
+  "3": [
+   [
+    "2023-05-01",
+    62
+   ],
+   [
+    "2023-07-10",
+    64
+   ],
+   [
+    "2023-12-01",
+    58
+   ],
+   [
+    "2024-06-15",
+    55
+   ],
+   [
+    "2024-11-30",
+    47
+   ]
+  ],
+  "4": [
+   [
+    "2025-01-05",
+    80
+   ],
+   [
+    "2025-01-05",
+    76
+   ],
+   [
+    "2025-01-20",
+    70
+   ],
+   [
+    "2025-02-10",
+    75
+   ],
+   [
+    "2025-06-01",
+    72
+   ],
+   [
+    "2025-06-15",
+    60
+   ],
+   [
+    "2025-11-01",
+    66
+   ]
+  ]
+ },
+ "history": [
+  {
+   "subject_id": 1,
+   "date": "2025-03-15",
+   "egfr": 90.0,
+   "features": {
+    "n_followups": 2.0,
+    "years_followed": 0.17522245037645448,
+    "egfr_prev": 95.0,
+    "days_since_prev": 64.0,
+    "egfr_change_prev": -5.0,
+    "egfr_rate_prev": -28.53515625,
+    "egfr_usual_12m": 95.0,
+    "egfr_change_usual_pct": -5.263157894736848,
+    "egfr_best_12m": 95.0,
+    "days_since_best_12m": 64.0,
+    "egfr_trend_per_year": -28.535156250000117
+   }
+  },
+  {
+   "subject_id": 1,
+   "date": "2025-08-01",
+   "egfr": 84.0,
+   "features": {
+    "n_followups": 3.0,
+    "years_followed": 0.5557837097878165,
+    "egfr_prev": 90.0,
+    "days_since_prev": 139.0,
+    "egfr_change_prev": -6.0,
+    "egfr_rate_prev": -15.766187050359713,
+    "egfr_usual_12m": 92.5,
+    "egfr_change_usual_pct": -9.189189189189184,
+    "egfr_best_12m": 95.0,
+    "days_since_best_12m": 203.0,
+    "egfr_trend_per_year": -19.142477485841543
+   }
+  },
+  {
+   "subject_id": 1,
+   "date": "2026-02-20",
+   "egfr": 70.0,
+   "features": {
+    "n_followups": 4.0,
+    "years_followed": 1.111567419575633,
+    "egfr_prev": 84.0,
+    "days_since_prev": 203.0,
+    "egfr_change_prev": -14.0,
+    "egfr_rate_prev": -25.189655172413794,
+    "egfr_usual_12m": 87.0,
+    "egfr_change_usual_pct": -19.54022988505747,
+    "egfr_best_12m": 90.0,
+    "days_since_best_12m": 342.0,
+    "egfr_trend_per_year": -21.878157932075258
+   }
+  },
+  {
+   "subject_id": 2,
+   "date": "2024-01-31",
+   "egfr": 48.0,
+   "features": {
+    "n_followups": 2.0,
+    "years_followed": 0.08213552361396304,
+    "egfr_prev": 50.0,
+    "days_since_prev": 30.0,
+    "egfr_change_prev": -2.0,
+    "egfr_rate_prev": -24.35,
+    "egfr_usual_12m": 50.0,
+    "egfr_change_usual_pct": -4.0000000000000036,
+    "egfr_best_12m": 50.0,
+    "days_since_best_12m": 30.0,
+    "egfr_trend_per_year": -24.349999999999966
+   }
+  },
+  {
+   "subject_id": 2,
+   "date": "2025-01-30",
+   "egfr": 41.0,
+   "features": {
+    "n_followups": 3.0,
+    "years_followed": 1.08145106091718,
+    "egfr_prev": 48.0,
+    "days_since_prev": 365.0,
+    "egfr_change_prev": -7.0,
+    "egfr_rate_prev": -7.004794520547946,
+    "egfr_usual_12m": 48.0,
+    "egfr_change_usual_pct": -14.583333333333337,
+    "egfr_best_12m": 48.0,
+    "days_since_best_12m": 365.0,
+    "egfr_trend_per_year": -7.76699121144237
+   }
+  },
+  {
+   "subject_id": 3,
+   "date": "2023-07-10",
+   "egfr": 64.0,
+   "features": {
+    "n_followups": 2.0,
+    "years_followed": 0.19164955509924708,
+    "egfr_prev": 62.0,
+    "days_since_prev": 70.0,
+    "egfr_change_prev": 2.0,
+    "egfr_rate_prev": 10.435714285714285,
+    "egfr_usual_12m": 62.0,
+    "egfr_change_usual_pct": 3.2258064516129004,
+    "egfr_best_12m": 62.0,
+    "days_since_best_12m": 70.0,
+    "egfr_trend_per_year": 10.435714285714257
+   }
+  },
+  {
+   "subject_id": 3,
+   "date": "2023-12-01",
+   "egfr": 58.0,
+   "features": {
+    "n_followups": 3.0,
+    "years_followed": 0.5859000684462696,
+    "egfr_prev": 64.0,
+    "days_since_prev": 144.0,
+    "egfr_change_prev": -6.0,
+    "egfr_rate_prev": -15.21875,
+    "egfr_usual_12m": 63.0,
+    "egfr_change_usual_pct": -7.936507936507942,
+    "egfr_best_12m": 64.0,
+    "days_since_best_12m": 144.0,
+    "egfr_trend_per_year": -8.078942210773848
+   }
+  },
+  {
+   "subject_id": 3,
+   "date": "2024-06-15",
+   "egfr": 55.0,
+   "features": {
+    "n_followups": 4.0,
+    "years_followed": 1.1252566735112937,
+    "egfr_prev": 58.0,
+    "days_since_prev": 197.0,
+    "egfr_change_prev": -3.0,
+    "egfr_rate_prev": -5.562182741116751,
+    "egfr_usual_12m": 61.0,
+    "egfr_change_usual_pct": -9.836065573770492,
+    "egfr_best_12m": 64.0,
+    "days_since_best_12m": 341.0,
+    "egfr_trend_per_year": -7.497248023103183
+   }
+  },
+  {
+   "subject_id": 3,
+   "date": "2024-11-30",
+   "egfr": 47.0,
+   "features": {
+    "n_followups": 5.0,
+    "years_followed": 1.5852156057494866,
+    "egfr_prev": 55.0,
+    "days_since_prev": 168.0,
+    "egfr_change_prev": -8.0,
+    "egfr_rate_prev": -17.392857142857142,
+    "egfr_usual_12m": 56.5,
+    "egfr_change_usual_pct": -16.814159292035402,
+    "egfr_best_12m": 58.0,
+    "days_since_best_12m": 365.0,
+    "egfr_trend_per_year": -9.776473792014345
+   }
+  },
+  {
+   "subject_id": 4,
+   "date": "2025-02-10",
+   "egfr": 75.0,
+   "features": {
+    "n_followups": 2.0,
+    "years_followed": 0.09856262833675565,
+    "egfr_prev": 78.0,
+    "days_since_prev": 36.0,
+    "egfr_change_prev": -3.0,
+    "egfr_rate_prev": -30.4375,
+    "egfr_usual_12m": 78.0,
+    "egfr_change_usual_pct": -3.8461538461538436,
+    "egfr_best_12m": 78.0,
+    "days_since_best_12m": 36.0,
+    "egfr_trend_per_year": -30.437499999999993
+   }
+  },
+  {
+   "subject_id": 4,
+   "date": "2025-06-01",
+   "egfr": 72.0,
+   "features": {
+    "n_followups": 3.0,
+    "years_followed": 0.4024640657084189,
+    "egfr_prev": 75.0,
+    "days_since_prev": 111.0,
+    "egfr_change_prev": -3.0,
+    "egfr_rate_prev": -9.871621621621623,
+    "egfr_usual_12m": 76.5,
+    "egfr_change_usual_pct": -5.882352941176472,
+    "egfr_best_12m": 78.0,
+    "days_since_best_12m": 147.0,
+    "egfr_trend_per_year": -13.717871742462924
+   }
+  },
+  {
+   "subject_id": 4,
+   "date": "2025-11-01",
+   "egfr": 66.0,
+   "features": {
+    "n_followups": 4.0,
+    "years_followed": 0.8213552361396304,
+    "egfr_prev": 72.0,
+    "days_since_prev": 153.0,
+    "egfr_change_prev": -6.0,
+    "egfr_rate_prev": -14.323529411764707,
+    "egfr_usual_12m": 75.0,
+    "egfr_change_usual_pct": -12.0,
+    "egfr_best_12m": 78.0,
+    "days_since_best_12m": 300.0,
+    "egfr_trend_per_year": -13.746372480316591
+   }
+  }
+ ],
+ "clinical": [
+  {
+   "record": {
+    "egfr_last": 73.8,
+    "egfr_change_usual_pct": -20.5,
+    "egfr_trend_per_year": -21.4,
+    "potassium_last": 4.3,
+    "hemoglobin_last": 14.5,
+    "female": 0,
+    "albumin_last": 4.3,
+    "dx_diabetes": 0,
+    "dx_hypertension": 0,
+    "sbp_mean": 142,
+    "dbp_mean": 90
+   },
+   "expected": {
+    "score": 33.333333333333336,
+    "unavailable_reason": null,
+    "criteria_met": 3,
+    "criteria_assessable": 9,
+    "criteria": [
+     {
+      "key": "egfr_below_60",
+      "description": "eGFR below 60 mL/min/1.73m\u00b2 at this visit",
+      "status": "not met",
+      "rationale": "GFR categories G3a-G5 indicate reduced filtration. One value describes this visit only; CKD needs abnormality lasting more than 3 months.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "egfr_below_30",
+      "description": "eGFR below 30 mL/min/1.73m\u00b2 at this visit",
+      "status": "not met",
+      "rationale": "GFR categories G4-G5 (severely decreased): the guideline's point for nephrology referral.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "egfr_fell_20pct",
+      "description": "eGFR at least 20% below the usual level of the previous 12 months",
+      "status": "met",
+      "rationale": "A monitoring criterion, not a diagnosis: KDIGO treats a fall of 25% or more with a change of GFR category as a certain drift, and recommends repeat testing to confirm changes; 20% is the project's more sensitive monitoring level.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "rapid_decline",
+      "description": "eGFR trend falling faster than 5 mL/min/1.73m\u00b2 per year",
+      "status": "met",
+      "rationale": "KDIGO defines rapid progression as a sustained decline in eGFR of more than 5 per year.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "proteinuria",
+      "description": "Urine protein 30 mg/dL or more (dipstick 1+ or higher)",
+      "status": "not assessable",
+      "rationale": "Albuminuria/proteinuria is a marker of kidney damage and of progression risk. Only dipstick protein is available here, a weaker proxy for the albumin-to-creatinine ratio (A2+).",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "hyperkalemia",
+      "description": "Potassium above 5.5 mmol/L",
+      "status": "not met",
+      "rationale": "Hyperkalemia is a recognised complication of reduced kidney function.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "acidosis",
+      "description": "Bicarbonate below 22 mmol/L",
+      "status": "not assessable",
+      "rationale": "Metabolic acidosis (serum bicarbonate < 22) is a CKD complication the guideline asks to treat.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "anemia",
+      "description": "Hemoglobin below 13 g/dL (men) or 12 g/dL (women)",
+      "status": "not met",
+      "rationale": "Anemia definition used in CKD; it is common when kidney function falls.",
+      "reference": "KDIGO 2012 Clinical Practice Guideline for Anemia in CKD (Kidney Int Suppl 2012;2)"
+     },
+     {
+      "key": "high_phosphate",
+      "description": "Phosphate above 4.5 mg/dL",
+      "status": "not assessable",
+      "rationale": "Raised phosphate is part of CKD mineral and bone disorder.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "low_albumin",
+      "description": "Serum albumin below 3.5 g/dL",
+      "status": "not met",
+      "rationale": "Low serum albumin accompanies protein loss and poor outcomes in kidney disease.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "diabetes",
+      "description": "Diabetes (diagnosis, or HbA1c 6.5% or higher)",
+      "status": "not met",
+      "rationale": "Diabetes is the leading cause of CKD and a listed risk factor for it.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S)); American Diabetes Association, Standards of Care in Diabetes, Classification and Diagnosis (HbA1c >= 6.5%)"
+     },
+     {
+      "key": "hypertension",
+      "description": "Hypertension (diagnosis, or blood pressure 140/90 or higher at this visit)",
+      "status": "met",
+      "rationale": "Hypertension is a listed CKD risk factor and speeds progression.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S)); KDIGO 2021 Clinical Practice Guideline for the Management of Blood Pressure in CKD (Kidney Int 2021;99(3S))"
+     }
+    ],
+    "alert": true,
+    "alert_reasons": [
+     "eGFR is 20% or more below its usual level: repeat the test to confirm (monitoring)",
+     "eGFR is falling faster than 5 per year (rapid decline)"
+    ]
+   }
+  },
+  {
+   "record": {
+    "egfr_last": 28.0,
+    "egfr_change_usual_pct": -5.0,
+    "egfr_trend_per_year": -3.0,
+    "potassium_last": 6.1,
+    "hemoglobin_last": 11.5,
+    "female": 1,
+    "albumin_last": 3.2,
+    "dx_diabetes": 1,
+    "dx_hypertension": 1,
+    "sbp_mean": null,
+    "dbp_mean": null
+   },
+   "expected": {
+    "score": 77.77777777777777,
+    "unavailable_reason": null,
+    "criteria_met": 7,
+    "criteria_assessable": 9,
+    "criteria": [
+     {
+      "key": "egfr_below_60",
+      "description": "eGFR below 60 mL/min/1.73m\u00b2 at this visit",
+      "status": "met",
+      "rationale": "GFR categories G3a-G5 indicate reduced filtration. One value describes this visit only; CKD needs abnormality lasting more than 3 months.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "egfr_below_30",
+      "description": "eGFR below 30 mL/min/1.73m\u00b2 at this visit",
+      "status": "met",
+      "rationale": "GFR categories G4-G5 (severely decreased): the guideline's point for nephrology referral.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "egfr_fell_20pct",
+      "description": "eGFR at least 20% below the usual level of the previous 12 months",
+      "status": "not met",
+      "rationale": "A monitoring criterion, not a diagnosis: KDIGO treats a fall of 25% or more with a change of GFR category as a certain drift, and recommends repeat testing to confirm changes; 20% is the project's more sensitive monitoring level.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "rapid_decline",
+      "description": "eGFR trend falling faster than 5 mL/min/1.73m\u00b2 per year",
+      "status": "not met",
+      "rationale": "KDIGO defines rapid progression as a sustained decline in eGFR of more than 5 per year.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "proteinuria",
+      "description": "Urine protein 30 mg/dL or more (dipstick 1+ or higher)",
+      "status": "not assessable",
+      "rationale": "Albuminuria/proteinuria is a marker of kidney damage and of progression risk. Only dipstick protein is available here, a weaker proxy for the albumin-to-creatinine ratio (A2+).",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "hyperkalemia",
+      "description": "Potassium above 5.5 mmol/L",
+      "status": "met",
+      "rationale": "Hyperkalemia is a recognised complication of reduced kidney function.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "acidosis",
+      "description": "Bicarbonate below 22 mmol/L",
+      "status": "not assessable",
+      "rationale": "Metabolic acidosis (serum bicarbonate < 22) is a CKD complication the guideline asks to treat.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "anemia",
+      "description": "Hemoglobin below 13 g/dL (men) or 12 g/dL (women)",
+      "status": "met",
+      "rationale": "Anemia definition used in CKD; it is common when kidney function falls.",
+      "reference": "KDIGO 2012 Clinical Practice Guideline for Anemia in CKD (Kidney Int Suppl 2012;2)"
+     },
+     {
+      "key": "high_phosphate",
+      "description": "Phosphate above 4.5 mg/dL",
+      "status": "not assessable",
+      "rationale": "Raised phosphate is part of CKD mineral and bone disorder.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "low_albumin",
+      "description": "Serum albumin below 3.5 g/dL",
+      "status": "met",
+      "rationale": "Low serum albumin accompanies protein loss and poor outcomes in kidney disease.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "diabetes",
+      "description": "Diabetes (diagnosis, or HbA1c 6.5% or higher)",
+      "status": "met",
+      "rationale": "Diabetes is the leading cause of CKD and a listed risk factor for it.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S)); American Diabetes Association, Standards of Care in Diabetes, Classification and Diagnosis (HbA1c >= 6.5%)"
+     },
+     {
+      "key": "hypertension",
+      "description": "Hypertension (diagnosis, or blood pressure 140/90 or higher at this visit)",
+      "status": "met",
+      "rationale": "Hypertension is a listed CKD risk factor and speeds progression.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S)); KDIGO 2021 Clinical Practice Guideline for the Management of Blood Pressure in CKD (Kidney Int 2021;99(3S))"
+     }
+    ],
+    "alert": true,
+    "alert_reasons": [
+     "eGFR below 30: nephrology review",
+     "Potassium 6.0 mmol/L or higher: urgent medical review"
+    ]
+   }
+  },
+  {
+   "record": {
+    "egfr_last": 95.0,
+    "egfr_change_usual_pct": null,
+    "egfr_trend_per_year": null,
+    "potassium_last": null,
+    "hemoglobin_last": 12.5,
+    "female": 1,
+    "albumin_last": null,
+    "dx_diabetes": 0,
+    "dx_hypertension": 0,
+    "sbp_mean": 118,
+    "dbp_mean": 76
+   },
+   "expected": {
+    "score": 0.0,
+    "unavailable_reason": null,
+    "criteria_met": 0,
+    "criteria_assessable": 5,
+    "criteria": [
+     {
+      "key": "egfr_below_60",
+      "description": "eGFR below 60 mL/min/1.73m\u00b2 at this visit",
+      "status": "not met",
+      "rationale": "GFR categories G3a-G5 indicate reduced filtration. One value describes this visit only; CKD needs abnormality lasting more than 3 months.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "egfr_below_30",
+      "description": "eGFR below 30 mL/min/1.73m\u00b2 at this visit",
+      "status": "not met",
+      "rationale": "GFR categories G4-G5 (severely decreased): the guideline's point for nephrology referral.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "egfr_fell_20pct",
+      "description": "eGFR at least 20% below the usual level of the previous 12 months",
+      "status": "not assessable",
+      "rationale": "A monitoring criterion, not a diagnosis: KDIGO treats a fall of 25% or more with a change of GFR category as a certain drift, and recommends repeat testing to confirm changes; 20% is the project's more sensitive monitoring level.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "rapid_decline",
+      "description": "eGFR trend falling faster than 5 mL/min/1.73m\u00b2 per year",
+      "status": "not assessable",
+      "rationale": "KDIGO defines rapid progression as a sustained decline in eGFR of more than 5 per year.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "proteinuria",
+      "description": "Urine protein 30 mg/dL or more (dipstick 1+ or higher)",
+      "status": "not assessable",
+      "rationale": "Albuminuria/proteinuria is a marker of kidney damage and of progression risk. Only dipstick protein is available here, a weaker proxy for the albumin-to-creatinine ratio (A2+).",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "hyperkalemia",
+      "description": "Potassium above 5.5 mmol/L",
+      "status": "not assessable",
+      "rationale": "Hyperkalemia is a recognised complication of reduced kidney function.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "acidosis",
+      "description": "Bicarbonate below 22 mmol/L",
+      "status": "not assessable",
+      "rationale": "Metabolic acidosis (serum bicarbonate < 22) is a CKD complication the guideline asks to treat.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "anemia",
+      "description": "Hemoglobin below 13 g/dL (men) or 12 g/dL (women)",
+      "status": "not met",
+      "rationale": "Anemia definition used in CKD; it is common when kidney function falls.",
+      "reference": "KDIGO 2012 Clinical Practice Guideline for Anemia in CKD (Kidney Int Suppl 2012;2)"
+     },
+     {
+      "key": "high_phosphate",
+      "description": "Phosphate above 4.5 mg/dL",
+      "status": "not assessable",
+      "rationale": "Raised phosphate is part of CKD mineral and bone disorder.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "low_albumin",
+      "description": "Serum albumin below 3.5 g/dL",
+      "status": "not assessable",
+      "rationale": "Low serum albumin accompanies protein loss and poor outcomes in kidney disease.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "diabetes",
+      "description": "Diabetes (diagnosis, or HbA1c 6.5% or higher)",
+      "status": "not met",
+      "rationale": "Diabetes is the leading cause of CKD and a listed risk factor for it.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S)); American Diabetes Association, Standards of Care in Diabetes, Classification and Diagnosis (HbA1c >= 6.5%)"
+     },
+     {
+      "key": "hypertension",
+      "description": "Hypertension (diagnosis, or blood pressure 140/90 or higher at this visit)",
+      "status": "not met",
+      "rationale": "Hypertension is a listed CKD risk factor and speeds progression.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S)); KDIGO 2021 Clinical Practice Guideline for the Management of Blood Pressure in CKD (Kidney Int 2021;99(3S))"
+     }
+    ],
+    "alert": false,
+    "alert_reasons": []
+   }
+  },
+  {
+   "record": {
+    "egfr_last": null,
+    "dx_diabetes": 0,
+    "dx_hypertension": 0
+   },
+   "expected": {
+    "score": null,
+    "unavailable_reason": "current eGFR missing",
+    "criteria_met": 0,
+    "criteria_assessable": 2,
+    "criteria": [
+     {
+      "key": "egfr_below_60",
+      "description": "eGFR below 60 mL/min/1.73m\u00b2 at this visit",
+      "status": "not assessable",
+      "rationale": "GFR categories G3a-G5 indicate reduced filtration. One value describes this visit only; CKD needs abnormality lasting more than 3 months.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "egfr_below_30",
+      "description": "eGFR below 30 mL/min/1.73m\u00b2 at this visit",
+      "status": "not assessable",
+      "rationale": "GFR categories G4-G5 (severely decreased): the guideline's point for nephrology referral.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "egfr_fell_20pct",
+      "description": "eGFR at least 20% below the usual level of the previous 12 months",
+      "status": "not assessable",
+      "rationale": "A monitoring criterion, not a diagnosis: KDIGO treats a fall of 25% or more with a change of GFR category as a certain drift, and recommends repeat testing to confirm changes; 20% is the project's more sensitive monitoring level.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "rapid_decline",
+      "description": "eGFR trend falling faster than 5 mL/min/1.73m\u00b2 per year",
+      "status": "not assessable",
+      "rationale": "KDIGO defines rapid progression as a sustained decline in eGFR of more than 5 per year.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "proteinuria",
+      "description": "Urine protein 30 mg/dL or more (dipstick 1+ or higher)",
+      "status": "not assessable",
+      "rationale": "Albuminuria/proteinuria is a marker of kidney damage and of progression risk. Only dipstick protein is available here, a weaker proxy for the albumin-to-creatinine ratio (A2+).",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "hyperkalemia",
+      "description": "Potassium above 5.5 mmol/L",
+      "status": "not assessable",
+      "rationale": "Hyperkalemia is a recognised complication of reduced kidney function.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "acidosis",
+      "description": "Bicarbonate below 22 mmol/L",
+      "status": "not assessable",
+      "rationale": "Metabolic acidosis (serum bicarbonate < 22) is a CKD complication the guideline asks to treat.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "anemia",
+      "description": "Hemoglobin below 13 g/dL (men) or 12 g/dL (women)",
+      "status": "not assessable",
+      "rationale": "Anemia definition used in CKD; it is common when kidney function falls.",
+      "reference": "KDIGO 2012 Clinical Practice Guideline for Anemia in CKD (Kidney Int Suppl 2012;2)"
+     },
+     {
+      "key": "high_phosphate",
+      "description": "Phosphate above 4.5 mg/dL",
+      "status": "not assessable",
+      "rationale": "Raised phosphate is part of CKD mineral and bone disorder.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "low_albumin",
+      "description": "Serum albumin below 3.5 g/dL",
+      "status": "not assessable",
+      "rationale": "Low serum albumin accompanies protein loss and poor outcomes in kidney disease.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S))"
+     },
+     {
+      "key": "diabetes",
+      "description": "Diabetes (diagnosis, or HbA1c 6.5% or higher)",
+      "status": "not met",
+      "rationale": "Diabetes is the leading cause of CKD and a listed risk factor for it.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S)); American Diabetes Association, Standards of Care in Diabetes, Classification and Diagnosis (HbA1c >= 6.5%)"
+     },
+     {
+      "key": "hypertension",
+      "description": "Hypertension (diagnosis, or blood pressure 140/90 or higher at this visit)",
+      "status": "not met",
+      "rationale": "Hypertension is a listed CKD risk factor and speeds progression.",
+      "reference": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S)); KDIGO 2021 Clinical Practice Guideline for the Management of Blood Pressure in CKD (Kidney Int 2021;99(3S))"
+     }
+    ],
+    "alert": false,
+    "alert_reasons": []
+   }
+  }
+ ]
+}

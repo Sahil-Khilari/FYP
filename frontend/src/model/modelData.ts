@@ -1,7 +1,6 @@
-// Loads the models and results exported by `python -m src.export_frontend`.
-import modelsJson from "./generated/models.json";
+// Held-out test results of the research and app models, written by `python -m src.export_frontend`.
+// (The models themselves run on the RenalSense server: backend/renalsense/model.py.)
 import metricsJson from "./generated/metrics.json";
-import { createAssessor, type ExportedModels } from "./assess.ts";
 
 export interface MetricRow {
   model: string;
@@ -16,6 +15,8 @@ export interface MetricRow {
   specificity?: number;
   brier?: number;
   quadratic_kappa?: number;
+  /** App models: the cutoff after calibration (the scale the website shows risks on). */
+  cutoff_calibrated?: number;
 }
 
 export interface TaskMetrics {
@@ -32,6 +33,4 @@ export interface ExportedMetrics {
   tasks: Record<"A_stage" | "B_onset" | "C_progression", TaskMetrics>;
 }
 
-export const MODELS = modelsJson as unknown as ExportedModels;
 export const METRICS = metricsJson as unknown as ExportedMetrics;
-export const assessor = createAssessor(MODELS);

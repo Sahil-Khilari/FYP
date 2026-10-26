@@ -1,0 +1,109 @@
+{
+  "A_stage": {
+    "xgboost": {
+      "params": {
+        "n_estimators": 1268,
+        "max_depth": 9,
+        "learning_rate": 0.015172263117240849,
+        "subsample": 0.6797460027921389,
+        "colsample_bytree": 0.6430754568248045,
+        "min_child_weight": 4.094009679657061,
+        "reg_lambda": 3.163698243760011,
+        "reg_alpha": 0.018997362934732528,
+        "class_weighting": true
+      },
+      "rule": [
+        1.0,
+        1.0,
+        0.6
+      ],
+      "cross_validated_f1": 0.7525330535805516,
+      "trials": 25
+    },
+    "relu_mlp": {
+      "params": {
+        "n_layers": 2,
+        "first_layer": 128,
+        "shape": "constant",
+        "dropout": 0.4702269405113119,
+        "lr": 0.00011299604434595327,
+        "weight_decay": 0.0022504942091745865,
+        "batch_size": 256,
+        "class_weighting": false
+      },
+      "rule": [
+        1.0,
+        1.0,
+        0.9
+      ],
+      "cross_validated_f1": 0.752065294481036,
+      "trials": 30
+    }
+  },
+  "B_onset": {
+    "xgboost": {
+      "params": {
+        "n_estimators": 622,
+        "max_depth": 4,
+        "learning_rate": 0.012395009854351961,
+        "subsample": 0.7654063616532554,
+        "colsample_bytree": 0.5379716978543835,
+        "min_child_weight": 3.5429856504720596,
+        "reg_lambda": 0.7620558497887584,
+        "reg_alpha": 0.008387482603128943,
+        "class_weighting": true
+      },
+      "rule": 0.793582558631897,
+      "cross_validated_f1": 0.5485252140818269,
+      "trials": 40
+    },
+    "relu_mlp": {
+      "params": {
+        "n_layers": 3,
+        "first_layer": 64,
+        "shape": "taper",
+        "dropout": 0.34304505839919286,
+        "lr": 0.0018831546310385092,
+        "weight_decay": 1.6224288671921362e-06,
+        "batch_size": 128,
+        "class_weighting": true
+      },
+      "rule": 0.7867125868797302,
+      "cross_validated_f1": 0.5151735858218014,
+      "trials": 30
+    }
+  },
+  "C_progression": {
+    "xgboost": {
+      "params": {
+        "n_estimators": 337,
+        "max_depth": 4,
+        "learning_rate": 0.0263216391041003,
+        "subsample": 0.579506776432971,
+        "colsample_bytree": 0.8406832080414448,
+        "min_child_weight": 15.567851359230865,
+        "reg_lambda": 0.05632877209218969,
+        "reg_alpha": 0.8170801144809059,
+        "class_weighting": true
+      },
+      "rule": 0.6844912171363831,
+      "cross_validated_f1": 0.5523952095808384,
+      "trials": 40
+    },
+    "relu_mlp": {
+      "params": {
+        "n_layers": 2,
+        "first_layer": 512,
+        "shape": "constant",
+        "dropout": 0.10485063899089567,
+        "lr": 0.00011854381886769444,
+        "weight_decay": 0.0031523617555111326,
+        "batch_size": 64,
+        "class_weighting": false
+      },
+      "rule": 0.26561275124549866,
+      "cross_validated_f1": 0.535201018737493,
+      "trials": 30
+    }
+  }
+}

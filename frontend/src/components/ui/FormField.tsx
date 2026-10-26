@@ -37,7 +37,11 @@ export function FormField({
         )}
       </div>
       {children}
-      {error && <p className="mt-1.5 text-xs font-medium text-clay-700">{error}</p>}
+      {error && (
+        <p id={htmlFor ? `${htmlFor}-error` : undefined} className="mt-1.5 text-xs font-medium text-clay-700">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
@@ -83,20 +87,26 @@ export function ToggleGroup({
   value,
   onChange,
   options,
+  id,
+  label,
 }: {
   value: boolean | null;
   onChange: (value: boolean) => void;
   options?: [string, string];
+  id?: string;
+  label?: string;
 }) {
   const [noLabel, yesLabel] = options ?? ["No", "Yes"];
   return (
-    <div className="inline-flex rounded-lg border border-ink-300 bg-ink-50 p-1">
+    <div id={id} role="radiogroup" aria-label={label} className="inline-flex rounded-lg border border-ink-300 bg-ink-50 p-1">
       {[
         { label: noLabel, val: false },
         { label: yesLabel, val: true },
       ].map((opt) => (
         <button
           type="button"
+          role="radio"
+          aria-checked={value === opt.val}
           key={opt.label}
           onClick={() => onChange(opt.val)}
           className={cn(

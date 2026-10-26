@@ -5,6 +5,7 @@ import { Card } from "../components/ui/Card";
 import { DarkModeToggle } from "../components/ui/DarkModeToggle";
 import { CKDStageIndicator } from "../components/medical/CKDStageIndicator";
 import { paths } from "../routes/paths";
+import { useAuth } from "../auth/session";
 
 const features = [
   {
@@ -15,7 +16,7 @@ const features = [
   {
     icon: Activity,
     title: "AI-assisted CKD staging",
-    description: "Get a model-estimated CKD stage (1–5) with a plain-language explanation of the result.",
+    description: "Get a model-estimated CKD stage (mild, moderate or severe) with a plain-language explanation of the result.",
   },
   {
     icon: TrendingUp,
@@ -25,11 +26,13 @@ const features = [
   {
     icon: ShieldCheck,
     title: "Private by design",
-    description: "Your assessments, reports, and results are only ever visible to your authenticated account.",
+    description: "Your assessments and results are stored in your own account; uploaded reports are not kept.",
   },
 ];
 
 export function LandingPage() {
+  const { status } = useAuth();
+  const signedIn = status === "signed_in";
   return (
     <div className="min-h-screen bg-surface">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-6 sm:px-6">
@@ -37,16 +40,24 @@ export function LandingPage() {
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-forest-700 text-white dark:bg-forest-500">
             <Stethoscope className="h-5 w-5" />
           </div>
-          <span className="font-display text-lg font-bold text-ink-900">CKD Assessment</span>
+          <span className="font-display text-lg font-bold text-ink-900">RenalSense</span>
         </div>
         <div className="flex items-center gap-3">
           <DarkModeToggle />
-          <Link to={paths.login} className="text-sm font-medium text-ink-600 hover:text-ink-900">
-            Log in
-          </Link>
-          <Link to={paths.signup} className="hidden sm:inline-flex">
-            <Button size="sm">Create account</Button>
-          </Link>
+          {signedIn ? (
+            <Link to={paths.dashboard}>
+              <Button size="sm">Open dashboard</Button>
+            </Link>
+          ) : (
+            <>
+              <Link to={paths.login} className="text-sm font-medium text-ink-600 hover:text-ink-900">
+                Log in
+              </Link>
+              <Link to={paths.signup} className="hidden sm:inline-flex">
+                <Button size="sm">Create account</Button>
+              </Link>
+            </>
+          )}
         </div>
       </header>
 
@@ -65,14 +76,29 @@ export function LandingPage() {
               own private assessment history.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to={paths.signup}>
-                <Button size="lg">Get Started</Button>
-              </Link>
-              <Link to={paths.login}>
-                <Button size="lg" variant="outline">
-                  Log In
-                </Button>
-              </Link>
+              {signedIn ? (
+                <>
+                  <Link to={paths.dashboard}>
+                    <Button size="lg">Open Dashboard</Button>
+                  </Link>
+                  <Link to={paths.newAssessment}>
+                    <Button size="lg" variant="outline">
+                      New Assessment
+                    </Button>
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link to={paths.signup}>
+                    <Button size="lg">Get Started</Button>
+                  </Link>
+                  <Link to={paths.login}>
+                    <Button size="lg" variant="outline">
+                      Log In
+                    </Button>
+                  </Link>
+                </>
+              )}
             </div>
             <p className="mt-6 text-xs text-ink-400">
               AI-assisted assessment only. This tool does not replace professional medical evaluation.
@@ -92,10 +118,10 @@ export function LandingPage() {
             <div className="mt-6 grid grid-cols-2 gap-3 text-sm">
               <div className="rounded-lg bg-ink-50 p-3">
                 <p className="text-xs text-ink-400">eGFR</p>
-                <p className="font-semibold text-ink-800">42 mL/min</p>
+                <p className="font-semibold text-ink-800">42 mL/min/1.73m²</p>
               </div>
               <div className="rounded-lg bg-ink-50 p-3">
-                <p className="text-xs text-ink-400">Confidence</p>
+                <p className="text-xs text-ink-400">Stage model agreement</p>
                 <p className="font-semibold text-ink-800">87%</p>
               </div>
             </div>

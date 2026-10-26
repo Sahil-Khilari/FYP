@@ -22,6 +22,8 @@ const VERSION_NAME: Record<MetricRow["version"], string> = {
 };
 
 const fmt = (v: number | undefined) => (v === undefined || Number.isNaN(v) ? "--" : v.toFixed(3));
+/** Decision threshold as a percentage; for the app models on the calibrated scale the website shows. */
+const threshold = (r: MetricRow) => `${((r.cutoff_calibrated ?? r.cutoff) * 100).toFixed(1)}%`;
 
 function ResultsTable({ task, multiclass }: { task: TaskMetrics; multiclass: boolean }) {
   const best = Math.max(...task.results.filter((r) => r.version !== "app").map((r) => r.f1));
@@ -52,7 +54,7 @@ function ResultsTable({ task, multiclass }: { task: TaskMetrics; multiclass: boo
               <td className={r.f1 === best && r.version !== "app" ? "px-2 py-2.5 font-bold text-ink-900" : "px-2 py-2.5 text-ink-700"}>{fmt(r.f1)}</td>
               <td className="px-2 py-2.5 text-ink-700">{fmt(r.roc_auc)}</td>
               <td className="px-2 py-2.5 text-ink-700">{fmt(r.pr_auc)}</td>
-              <td className="px-2 py-2.5 text-ink-700">{multiclass ? fmt(r.quadratic_kappa) : fmt(r.cutoff)}</td>
+              <td className="px-2 py-2.5 text-ink-700">{multiclass ? fmt(r.quadratic_kappa) : threshold(r)}</td>
             </tr>
           ))}
         </tbody>
@@ -70,6 +72,12 @@ function Figure({ src, caption, className }: { src: string; caption: string; cla
   );
 }
 
+const featureCounts = Object.values(METRICS.tasks).map((t) => t.features);
+const FEATURE_RANGE =
+  Math.min(...featureCounts) === Math.max(...featureCounts)
+    ? `${Math.min(...featureCounts)}`
+    : `${Math.min(...featureCounts)}–${Math.max(...featureCounts)}`;
+
 export function ModelPerformancePage() {
   return (
     <div className="space-y-6">
@@ -82,8 +90,9 @@ export function ModelPerformancePage() {
         </p>
       </div>
 
-      <Alert tone="info" title="Evaluation cohort">
-        {METRICS.cohort.description}. Results on the full MIMIC-IV v3.1 cohort will replace these preliminary results.
+      <Alert tone="info" title="Data">
+        {METRICS.cohort.description}. {METRICS.cohort.patients.toLocaleString()} patients in total; each task uses the patients it
+        applies to.
       </Alert>
 
       <Card className="rise-in">
@@ -91,10 +100,11 @@ export function ModelPerformancePage() {
         <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-600">
           <li>
             <strong>Version</strong>: &ldquo;Research, default&rdquo; and &ldquo;Research, tuned&rdquo; are the models of the project report, with
-            first-guess settings and with settings and decision threshold optimised for F1 (Optuna). &ldquo;App&rdquo; is the model this website runs.
+            first-guess settings and with settings and decision rule optimised for F1 (Optuna): a probability threshold for two classes,
+            class weights for the three stage classes. &ldquo;App&rdquo; is the model this website runs.
           </li>
           <li>
-            <strong>Research models</strong> are the models of the project report, trained on 112–127 features summarising each patient&apos;s
+            <strong>Research models</strong> are the models of the project report, trained on {FEATURE_RANGE} features summarising each patient&apos;s
             hospital history (first, last, lowest, highest and mean value, number of tests and trend for each laboratory test).
           </li>
           <li>

@@ -12,10 +12,13 @@ Two kinds of model are involved:
     test history, so the research models would be applied far outside their training data;
     the app models match what the form provides.
 
-Writes to frontend/src/model/generated/:
-  models.json    - app models: feature columns, imputer and scaler values, network weights, cutoff
-  metrics.json   - held-out test results of the research models and of the app models
-  fixtures.json  - a few test patients with the Python probabilities, used to check the browser code
+Writes:
+  backend/model/models.json    - app models, run by the RenalSense server (backend/renalsense/model.py):
+                                 feature columns, imputer and scaler values, network weights, cutoff,
+                                 and (onset, progression) a Platt calibration of the probability
+  backend/model/fixtures.json  - a few test patients with the PyTorch probabilities, used by the
+                                 backend tests to check the server's numpy implementation (local only)
+  frontend/src/model/generated/metrics.json - held-out test results of the research and app models
 and copies the result figures to frontend/public/figures/.
 
 All models are trained exactly as in the reports: same development/test split, same seeds,
@@ -27,7 +30,9 @@ import shutil
 import warnings
 
 import numpy as np
-from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import brier_score_loss
+from sklearn.model_selection import StratifiedKFold, train_test_split
 
 from .config import PROJECT_ROOT, load_config
 from .evaluate import binary_metrics, multiclass_metrics
@@ -37,9 +42,10 @@ from .labels import build_egfr, build_timeline
 from .models import ReluMLPClassifier, make_models
 from .preprocess import make_preprocessor
 from .run import TASKS
-from .tune import TunedXGBoost, best_cutoff, out_of_fold, relu_settings, test_metrics
+from .tune import TunedXGBoost, best_cutoff, relu_settings, test_metrics
 
 OUT = PROJECT_ROOT / "frontend" / "src" / "model" / "generated"
+MODEL_OUT = PROJECT_ROOT / "backend" / "model"
 FIGURES_OUT = PROJECT_ROOT / "frontend" / "public" / "figures"
 DIGITS = 7  # significant digits kept for weights
 APP_LABS = ["creatinine", "egfr", "bun", "albumin", "sodium", "potassium", "hemoglobin"]
@@ -77,10 +83,68 @@ def export_network(model):
     layers = []
     for module in model.net.layers:
         if module.__class__.__name__ == "Linear":
-            w = module.weight.detach().numpy()
+            w = module.weight.detach().cpu().numpy()  # weights may live on the GPU
             layers.append({"in": int(w.shape[1]), "out": int(w.shape[0]), "weight": rounded(w),
-                           "bias": rounded(module.bias.detach().numpy())})
+                           "bias": rounded(module.bias.detach().cpu().numpy())})
     return layers
+
+
+# Values a user may leave empty on the form, blanked together (a blood pressure reading has both
+# numbers; weight, height and BMI come from the same two fields).
+OPTIONAL_GROUPS = [["bun_last"], ["albumin_last"], ["sodium_last"], ["potassium_last"], ["hemoglobin_last"],
+                   ["sbp_mean", "dbp_mean"], ["bmi_last", "weight_kg_last", "height_cm_last"]]
+
+
+def with_blanks(X, y, columns, seed):
+    """The training rows plus a copy in which optional values are blanked at random.
+
+    Hospital patients almost always had these tests, so a network trained on them alone reads
+    an empty form field as a strong (and wrong) signal. In the copy each optional group is
+    blanked with probability 1/2, and one row in five has every optional value blanked, so the
+    network learns to rely on age, sex and creatinine when that is all it is given.
+    """
+    rng = np.random.default_rng(seed)
+    blanked = X.copy()
+    every = rng.random(len(X)) < 0.2
+    for group in OPTIONAL_GROUPS:
+        idx = [columns.index(c) for c in group if c in columns]
+        if idx:
+            rows = every | (rng.random(len(X)) < 0.5)
+            blanked[np.ix_(rows, idx)] = np.nan
+    return np.vstack([X, blanked]), np.concatenate([y, y])
+
+
+def fit_app_model(n_classes, settings, X, y, columns, seed):
+    """Preprocessor and ReLU network of a website model, trained with blanked copies."""
+    Xb, yb = with_blanks(X, y, columns, seed)
+    pre = make_preprocessor().fit(Xb)
+    return pre, ReluMLPClassifier(n_classes, settings, seed).fit(pre.transform(Xb), yb)
+
+
+def app_out_of_fold(settings, X, y, columns, n_folds, seed):
+    """Out-of-fold probabilities on the real (not blanked) development rows."""
+    proba = np.zeros(len(y))
+    for k, (tr, va) in enumerate(StratifiedKFold(n_folds, shuffle=True, random_state=seed).split(X, y)):
+        pre, model = fit_app_model(2, settings, X[tr], y[tr], columns, seed + k)
+        proba[va] = model.predict_proba(pre.transform(X[va]))[:, 1]
+    return proba
+
+
+def logit(p):
+    p = np.clip(p, 1e-6, 1 - 1e-6)
+    return np.log(p / (1 - p))
+
+
+def fit_calibration(y, proba):
+    """Platt scaling: calibrated = sigmoid(slope * logit(p) + intercept), fitted on out-of-fold
+    development probabilities. Class weighting and the F1 cutoff push the network's raw output
+    away from the real frequency; this maps it back so the website can show it as a chance."""
+    lr = LogisticRegression(C=1e6).fit(logit(proba).reshape(-1, 1), y)
+    return {"slope": float(lr.coef_[0, 0]), "intercept": float(lr.intercept_[0])}
+
+
+def calibrated(cal, p):
+    return 1 / (1 + np.exp(-(cal["slope"] * logit(p) + cal["intercept"])))
 
 
 def main():
@@ -118,37 +182,58 @@ def main():
             rows.append({"model": model_name, "version": "default", "cutoff": 0.5,
                          **metric_fn(y[test], model.predict_proba(Xt))})
 
-        if name != "A_stage":
-            # Tuned research models, exactly as in src.tune.
-            b = best[name]
-            relu = ReluMLPClassifier(2, relu_settings(b["relu_mlp"]["params"], cfg["mlp"]), seed).fit(Xd, y[dev])
-            xgb = TunedXGBoost(b["xgboost"]["params"], seed).fit(Xd, y[dev])
-            for model_name, model in [("xgboost", xgb), ("relu_mlp", relu)]:
-                rows.append({"model": model_name, "version": "tuned", **test_metrics(
-                    y[test], model.predict_proba(Xt)[:, 1], b[model_name]["cutoff"])})
+        b = best.get(name)
+        if b:
+            # Tuned research models, exactly as in src.tune: tuned settings and the decision rule chosen
+            # on development data (a cutoff for two classes, class weights for three).
+            tuned = {
+                "xgboost": TunedXGBoost(b["xgboost"]["params"], seed, cfg["xgboost"].get("device", "cpu")),
+                "relu_mlp": ReluMLPClassifier(n_classes, relu_settings(b["relu_mlp"]["params"], cfg["mlp"]), seed),
+            }
+            for model_name, model in tuned.items():
+                proba = model.fit(Xd, y[dev]).predict_proba(Xt)
+                rule = b[model_name]["rule"]
+                row = test_metrics(y[test], proba[:, 1] if n_classes == 2 else proba,
+                                   rule if n_classes == 2 else np.asarray(rule))
+                rows.append({"model": model_name, "version": "tuned",
+                             "cutoff": float(rule) if n_classes == 2 else 0.5,
+                             **{k: v for k, v in row.items() if k != "rule"}})
 
         # App model: same patients, split and network settings, form features only.
-        app_cols = app_columns(columns)
-        idx = [columns.index(c) for c in app_cols]
-        Xa = X[:, idx]
-        app_pre = make_preprocessor().fit(Xa[dev])
         if name == "A_stage":
-            app_settings, cutoff = cfg["mlp"], None
+            # The website's stage model also sees the entered creatinine (with age and sex, the
+            # basis of eGFR): its stage estimate is then anchored on kidney function and not only
+            # on indirect signs. eGFR itself stays out (it is the stage's definition).
+            app_table = build_features(tables, egfr, cohort, cfg, include_creatinine=True)
+            app_cols = [c for c in app_columns(list(app_table.columns)) if not c.startswith("egfr")]
+            Xa = app_table[app_cols].to_numpy(dtype=float)
         else:
-            app_settings = relu_settings(best[name]["relu_mlp"]["params"], cfg["mlp"])
+            app_cols = app_columns(columns)
+            Xa = X[:, [columns.index(c) for c in app_cols]]
+        app_settings = relu_settings(b["relu_mlp"]["params"], cfg["mlp"]) if b else cfg["mlp"]
+        calibration = None
+        if name == "A_stage":
+            cutoff = None
+        else:
             folds = cfg["tuning"]["relu_mlp"]["cv_folds"]
             # Decision cutoff chosen on development data only (out-of-fold), never on the test set.
-            dev_proba = out_of_fold(lambda s: ReluMLPClassifier(2, app_settings, s), Xa[dev], y[dev], folds, seed)
+            dev_proba = app_out_of_fold(app_settings, Xa[dev], y[dev], app_cols, folds, seed)
             cutoff = best_cutoff(y[dev], dev_proba)[0]
-        exported = ReluMLPClassifier(n_classes, app_settings, seed).fit(app_pre.transform(Xa[dev]), y[dev])
+            calibration = fit_calibration(y[dev], dev_proba)
+        app_pre, exported = fit_app_model(n_classes, app_settings, Xa[dev], y[dev], app_cols, seed)
         proba_test = exported.predict_proba(app_pre.transform(Xa[test]))
         app_row = (multiclass_metrics(y[test], proba_test) if cutoff is None
                    else test_metrics(y[test], proba_test[:, 1], cutoff))
+        if calibration:
+            app_row["brier"] = brier_score_loss(y[test], calibrated(calibration, proba_test[:, 1]))
+            # The website shows the cutoff on the calibrated scale; keep both on the performance page.
+            app_row["cutoff_calibrated"] = float(calibrated(calibration, np.array(cutoff)))
         rows.append({"model": "relu_mlp", "version": "app", "cutoff": cutoff if cutoff is not None else 0.5,
-                     **{k: v for k, v in app_row.items() if k != "cutoff"}})
+                     **{k: v for k, v in app_row.items() if k not in ("cutoff", "rule")}})
         models_out[name] = {
             "classes": class_names,
             "cutoff": cutoff,
+            "calibration": calibration,
             "preprocess": export_preprocessor(app_pre, app_cols),
             "layers": export_network(exported),
             "test_roc_auc": float(app_row["roc_auc"]),
@@ -163,19 +248,21 @@ def main():
                                "proba": [float(p) for p in proba_test[list(test).index(i)]]} for i in pick]
         print(f"{name}: {len(y)} patients; app model on {len(app_cols)} form features, "
               f"{len(models_out[name]['layers'])} layers, test ROC-AUC {app_row['roc_auc']:.3f}, "
-              f"F1 {app_row['f1']:.3f}" + (f", cutoff {cutoff:.3f}" if cutoff is not None else ""))
+              f"F1 {app_row['f1']:.3f}" + (f", cutoff {cutoff:.3f}" if cutoff is not None else "")
+              + (f", calibrated Brier {app_row['brier']:.3f}" if calibration else ""))
 
-    metrics_out["cohort"] = {"description": "Cohort of 40,000 patients simulated from the MIMIC-IV schema and distributions",
+    metrics_out["cohort"] = {"description": cfg.get("dataset_description", cfg["report"]["title"]),
                              "patients": int(len(timeline))}
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "models.json").write_text(json.dumps(models_out, separators=(",", ":")), encoding="utf-8")
+    MODEL_OUT.mkdir(parents=True, exist_ok=True)
+    (MODEL_OUT / "models.json").write_text(json.dumps(models_out, separators=(",", ":")), encoding="utf-8")
+    (MODEL_OUT / "fixtures.json").write_text(json.dumps(fixtures_out, separators=(",", ":")), encoding="utf-8")
     (OUT / "metrics.json").write_text(json.dumps(metrics_out, indent=1), encoding="utf-8")
-    (OUT / "fixtures.json").write_text(json.dumps(fixtures_out, separators=(",", ":")), encoding="utf-8")
 
     FIGURES_OUT.mkdir(parents=True, exist_ok=True)
     for png in (PROJECT_ROOT / cfg["reports_dir"] / "figures").glob("*.png"):
         shutil.copy(png, FIGURES_OUT / png.name)
-    print(f"Written to {OUT} and {FIGURES_OUT}")
+    print(f"Written to {MODEL_OUT}, {OUT} and {FIGURES_OUT}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,888 @@
+{
+ "B_onset": {
+  "rows": [
+   {
+    "inputs": "-",
+    "score": "Clinical assessment alone",
+    "threshold": 16.666666666666668,
+    "accuracy": 0.5687519847570658,
+    "precision": 0.2567194172318513,
+    "recall": 0.700960219478738,
+    "specificity": 0.5387013796866474,
+    "f1": 0.3758043758043758,
+    "roc_auc": 0.651958009764614,
+    "pr_auc": 0.3087928315510885,
+    "tn_fp_fn_tp": [
+     6911,
+     5918,
+     872,
+     2044
+    ],
+    "brier": NaN,
+    "roc_auc_95ci": [
+     0.6373662082891187,
+     0.6677429221004114
+    ],
+    "f1_95ci": [
+     0.3564596198549411,
+     0.3963565613767414
+    ],
+    "not_calculated": NaN
+   },
+   {
+    "inputs": "-",
+    "score": "Baseline: always negative",
+    "threshold": NaN,
+    "accuracy": 0.8147983486821213,
+    "precision": 0.0,
+    "recall": 0.0,
+    "specificity": 1.0,
+    "f1": 0.0,
+    "roc_auc": 0.5,
+    "pr_auc": 0.1852016513178787,
+    "tn_fp_fn_tp": NaN,
+    "brier": NaN,
+    "roc_auc_95ci": NaN,
+    "f1_95ci": NaN,
+    "not_calculated": NaN
+   },
+   {
+    "inputs": "-",
+    "score": "Baseline: eGFR + eGFR change (logistic)",
+    "threshold": 0.27887121804771436,
+    "accuracy": 0.788377262623055,
+    "precision": 0.44650205761316875,
+    "recall": 0.5953360768175583,
+    "specificity": 0.8322550471587808,
+    "f1": 0.5102880658436214,
+    "roc_auc": 0.7940025657747081,
+    "pr_auc": 0.5275605056996312,
+    "tn_fp_fn_tp": [
+     10677,
+     2152,
+     1180,
+     1736
+    ],
+    "brier": 0.11992252511689723,
+    "roc_auc_95ci": [
+     0.776943035382224,
+     0.8131538799224719
+    ],
+    "f1_95ci": [
+     0.4884524320301213,
+     0.5324025762177936
+    ],
+    "not_calculated": NaN
+   },
+   {
+    "inputs": "lab",
+    "score": "ReLU neural network alone (calibrated %)",
+    "threshold": 30.402600229350934,
+    "accuracy": 0.8457923150206414,
+    "precision": 0.5748925721301412,
+    "recall": 0.642318244170096,
+    "specificity": 0.8920414685478213,
+    "f1": 0.6067379332685455,
+    "roc_auc": 0.8708905208866957,
+    "pr_auc": 0.6562204127079021,
+    "tn_fp_fn_tp": [
+     11444,
+     1385,
+     1043,
+     1873
+    ],
+    "brier": 0.09875219315290451,
+    "roc_auc_95ci": [
+     0.8596169953487284,
+     0.8817739388226337
+    ],
+    "f1_95ci": [
+     0.5851487495479105,
+     0.6287815829987624
+    ],
+    "not_calculated": NaN
+   },
+   {
+    "inputs": "lab",
+    "score": "Hybrid: 50% clinical + 50% ReLU neural network",
+    "threshold": 27.4441298057643,
+    "accuracy": 0.845982851698952,
+    "precision": 0.580202548186867,
+    "recall": 0.6090534979423868,
+    "specificity": 0.8998363083638631,
+    "f1": 0.5942780659193575,
+    "roc_auc": 0.8517593081774927,
+    "pr_auc": 0.6239467513478012,
+    "tn_fp_fn_tp": [
+     11544,
+     1285,
+     1140,
+     1776
+    ],
+    "brier": NaN,
+    "roc_auc_95ci": [
+     0.8404780129600637,
+     0.8640832918190294
+    ],
+    "f1_95ci": [
+     0.5740886287388552,
+     0.6179677342345594
+    ],
+    "not_calculated": 0.0
+   },
+   {
+    "inputs": "lab",
+    "score": "XGBoost alone (calibrated %)",
+    "threshold": 32.54590792391719,
+    "accuracy": 0.8531597332486504,
+    "precision": 0.5914597213809812,
+    "recall": 0.6697530864197531,
+    "specificity": 0.8948476108815964,
+    "f1": 0.6281762624638147,
+    "roc_auc": 0.8843780129488434,
+    "pr_auc": 0.6840679004949675,
+    "tn_fp_fn_tp": [
+     11480,
+     1349,
+     963,
+     1953
+    ],
+    "brier": 0.09422620385885239,
+    "roc_auc_95ci": [
+     0.8743489095862658,
+     0.894436395787941
+    ],
+    "f1_95ci": [
+     0.6077330707934415,
+     0.6502132597626792
+    ],
+    "not_calculated": NaN
+   },
+   {
+    "inputs": "lab",
+    "score": "Hybrid: 50% clinical + 50% XGBoost",
+    "threshold": 26.78574180118857,
+    "accuracy": 0.845855827246745,
+    "precision": 0.5733133433283358,
+    "recall": 0.6556927297668038,
+    "specificity": 0.8890794294177254,
+    "f1": 0.6117421212605983,
+    "roc_auc": 0.8619197856451127,
+    "pr_auc": 0.6501548361809188,
+    "tn_fp_fn_tp": [
+     11406,
+     1423,
+     1004,
+     1912
+    ],
+    "brier": NaN,
+    "roc_auc_95ci": [
+     0.8508341336069815,
+     0.8743516164763901
+    ],
+    "f1_95ci": [
+     0.5922846867922927,
+     0.6363654507714862
+    ],
+    "not_calculated": 0.0
+   },
+   {
+    "inputs": "website",
+    "score": "ReLU neural network alone (calibrated %)",
+    "threshold": 30.47397228842401,
+    "accuracy": 0.8497935852651636,
+    "precision": 0.5895934959349594,
+    "recall": 0.6217421124828533,
+    "specificity": 0.9016291215215527,
+    "f1": 0.6052411951260224,
+    "roc_auc": 0.8746045241506911,
+    "pr_auc": 0.6618791732609789,
+    "tn_fp_fn_tp": [
+     11567,
+     1262,
+     1103,
+     1813
+    ],
+    "brier": 0.09877461940050125,
+    "roc_auc_95ci": [
+     0.8627421498154579,
+     0.8849516096303227
+    ],
+    "f1_95ci": [
+     0.5842889690452613,
+     0.6247957080285631
+    ],
+    "not_calculated": NaN
+   },
+   {
+    "inputs": "website",
+    "score": "Hybrid: 50% clinical + 50% ReLU neural network",
+    "threshold": 26.974239019744164,
+    "accuracy": 0.8469355350905049,
+    "precision": 0.5871212121212122,
+    "recall": 0.5847050754458162,
+    "specificity": 0.9065398706056591,
+    "f1": 0.5859106529209622,
+    "roc_auc": 0.8538270524994759,
+    "pr_auc": 0.62277082036084,
+    "tn_fp_fn_tp": [
+     11630,
+     1199,
+     1211,
+     1705
+    ],
+    "brier": NaN,
+    "roc_auc_95ci": [
+     0.841834663187704,
+     0.8651803221037567
+    ],
+    "f1_95ci": [
+     0.5640837885994624,
+     0.6072723844095843
+    ],
+    "not_calculated": 0.0
+   },
+   {
+    "inputs": "website",
+    "score": "XGBoost alone (calibrated %)",
+    "threshold": 28.384286309135597,
+    "accuracy": 0.8371546522705621,
+    "precision": 0.5477482365708085,
+    "recall": 0.6923868312757202,
+    "specificity": 0.8700600202665835,
+    "f1": 0.6116328385337776,
+    "roc_auc": 0.8794430185982313,
+    "pr_auc": 0.6755719479356503,
+    "tn_fp_fn_tp": [
+     11162,
+     1667,
+     897,
+     2019
+    ],
+    "brier": 0.09591597318649292,
+    "roc_auc_95ci": [
+     0.868795745328915,
+     0.8900274310750739
+    ],
+    "f1_95ci": [
+     0.5895068049439239,
+     0.6330408345040839
+    ],
+    "not_calculated": NaN
+   },
+   {
+    "inputs": "website",
+    "score": "Hybrid: 50% clinical + 50% XGBoost",
+    "threshold": 25.69917917109874,
+    "accuracy": 0.8374087011749762,
+    "precision": 0.5517141196978501,
+    "recall": 0.6512345679012346,
+    "specificity": 0.8797256216384753,
+    "f1": 0.5973576596413966,
+    "roc_auc": 0.8580107910949782,
+    "pr_auc": 0.6402883703345633,
+    "tn_fp_fn_tp": [
+     11286,
+     1543,
+     1017,
+     1899
+    ],
+    "brier": NaN,
+    "roc_auc_95ci": [
+     0.8465776097162528,
+     0.8696304171108752
+    ],
+    "f1_95ci": [
+     0.5784207239986433,
+     0.6200492895644006
+    ],
+    "not_calculated": 0.0
+   }
+  ],
+  "weight_sensitivity": [
+   {
+    "inputs": "lab",
+    "ml": "ReLU neural network",
+    "clinical_weight": 0.0,
+    "dev_oof_roc_auc": 0.872373364296603,
+    "test_roc_auc": 0.8708905208866957
+   },
+   {
+    "inputs": "lab",
+    "ml": "ReLU neural network",
+    "clinical_weight": 0.25,
+    "dev_oof_roc_auc": 0.8701559924925504,
+    "test_roc_auc": 0.867481227427443
+   },
+   {
+    "inputs": "lab",
+    "ml": "ReLU neural network",
+    "clinical_weight": 0.5,
+    "dev_oof_roc_auc": 0.856029921290224,
+    "test_roc_auc": 0.8517593081774927
+   },
+   {
+    "inputs": "lab",
+    "ml": "ReLU neural network",
+    "clinical_weight": 0.75,
+    "dev_oof_roc_auc": 0.805965013180277,
+    "test_roc_auc": 0.7980099848797215
+   },
+   {
+    "inputs": "lab",
+    "ml": "ReLU neural network",
+    "clinical_weight": 1.0,
+    "dev_oof_roc_auc": 0.669948026153873,
+    "test_roc_auc": 0.651958009764614
+   },
+   {
+    "inputs": "lab",
+    "ml": "XGBoost",
+    "clinical_weight": 0.0,
+    "dev_oof_roc_auc": 0.8796263825947528,
+    "test_roc_auc": 0.8843780129488434
+   },
+   {
+    "inputs": "lab",
+    "ml": "XGBoost",
+    "clinical_weight": 0.25,
+    "dev_oof_roc_auc": 0.8769413364053331,
+    "test_roc_auc": 0.8796008133150834
+   },
+   {
+    "inputs": "lab",
+    "ml": "XGBoost",
+    "clinical_weight": 0.5,
+    "dev_oof_roc_auc": 0.8626436591374322,
+    "test_roc_auc": 0.8619197856451127
+   },
+   {
+    "inputs": "lab",
+    "ml": "XGBoost",
+    "clinical_weight": 0.75,
+    "dev_oof_roc_auc": 0.8151783622484868,
+    "test_roc_auc": 0.8103312047753605
+   },
+   {
+    "inputs": "lab",
+    "ml": "XGBoost",
+    "clinical_weight": 1.0,
+    "dev_oof_roc_auc": 0.669948026153873,
+    "test_roc_auc": 0.651958009764614
+   },
+   {
+    "inputs": "website",
+    "ml": "ReLU neural network",
+    "clinical_weight": 0.0,
+    "dev_oof_roc_auc": 0.8714674000237057,
+    "test_roc_auc": 0.8746045241506911
+   },
+   {
+    "inputs": "website",
+    "ml": "ReLU neural network",
+    "clinical_weight": 0.25,
+    "dev_oof_roc_auc": 0.8693810848912467,
+    "test_roc_auc": 0.8717020690327694
+   },
+   {
+    "inputs": "website",
+    "ml": "ReLU neural network",
+    "clinical_weight": 0.5,
+    "dev_oof_roc_auc": 0.8555235594346937,
+    "test_roc_auc": 0.8538270524994759
+   },
+   {
+    "inputs": "website",
+    "ml": "ReLU neural network",
+    "clinical_weight": 0.75,
+    "dev_oof_roc_auc": 0.8065146620643168,
+    "test_roc_auc": 0.7952784896316334
+   },
+   {
+    "inputs": "website",
+    "ml": "ReLU neural network",
+    "clinical_weight": 1.0,
+    "dev_oof_roc_auc": 0.669948026153873,
+    "test_roc_auc": 0.651958009764614
+   },
+   {
+    "inputs": "website",
+    "ml": "XGBoost",
+    "clinical_weight": 0.0,
+    "dev_oof_roc_auc": 0.8762458243595835,
+    "test_roc_auc": 0.8794430185982313
+   },
+   {
+    "inputs": "website",
+    "ml": "XGBoost",
+    "clinical_weight": 0.25,
+    "dev_oof_roc_auc": 0.8735322120547279,
+    "test_roc_auc": 0.875474573692298
+   },
+   {
+    "inputs": "website",
+    "ml": "XGBoost",
+    "clinical_weight": 0.5,
+    "dev_oof_roc_auc": 0.8587876165731725,
+    "test_roc_auc": 0.8580107910949782
+   },
+   {
+    "inputs": "website",
+    "ml": "XGBoost",
+    "clinical_weight": 0.75,
+    "dev_oof_roc_auc": 0.8112787352131802,
+    "test_roc_auc": 0.8052807580476374
+   },
+   {
+    "inputs": "website",
+    "ml": "XGBoost",
+    "clinical_weight": 1.0,
+    "dev_oof_roc_auc": 0.669948026153873,
+    "test_roc_auc": 0.651958009764614
+   }
+  ]
+ },
+ "C_progression": {
+  "rows": [
+   {
+    "inputs": "-",
+    "score": "Clinical assessment alone",
+    "threshold": 50.0,
+    "accuracy": 0.8120368845710522,
+    "precision": 0.35578201151971645,
+    "recall": 0.49203431372549017,
+    "specificity": 0.861708198592353,
+    "f1": 0.412959629724865,
+    "roc_auc": 0.7502629547158411,
+    "pr_auc": 0.3529486670195352,
+    "tn_fp_fn_tp": [
+     9060,
+     1454,
+     829,
+     803
+    ],
+    "brier": NaN,
+    "roc_auc_95ci": [
+     0.7287277541673196,
+     0.77120309746069
+    ],
+    "f1_95ci": [
+     0.3780346448580076,
+     0.4417751439523868
+    ],
+    "not_calculated": NaN
+   },
+   {
+    "inputs": "-",
+    "score": "Baseline: always negative",
+    "threshold": NaN,
+    "accuracy": 0.8656347768812778,
+    "precision": 0.0,
+    "recall": 0.0,
+    "specificity": 1.0,
+    "f1": 0.0,
+    "roc_auc": 0.5,
+    "pr_auc": 0.1343652231187222,
+    "tn_fp_fn_tp": NaN,
+    "brier": NaN,
+    "roc_auc_95ci": NaN,
+    "f1_95ci": NaN,
+    "not_calculated": NaN
+   },
+   {
+    "inputs": "-",
+    "score": "Baseline: eGFR + eGFR change (logistic)",
+    "threshold": 0.24606731672692883,
+    "accuracy": 0.8507327515231352,
+    "precision": 0.44104234527687297,
+    "recall": 0.41482843137254904,
+    "specificity": 0.9183945215902606,
+    "f1": 0.42753394379538995,
+    "roc_auc": 0.7188016060285631,
+    "pr_auc": 0.4030677233409382,
+    "tn_fp_fn_tp": [
+     9656,
+     858,
+     955,
+     677
+    ],
+    "brier": 0.10186659228377724,
+    "roc_auc_95ci": [
+     0.6937332995865776,
+     0.7425421552783846
+    ],
+    "f1_95ci": [
+     0.3983565798294765,
+     0.4576283511203799
+    ],
+    "not_calculated": NaN
+   },
+   {
+    "inputs": "lab",
+    "score": "ReLU neural network alone (calibrated %)",
+    "threshold": 28.670018530883766,
+    "accuracy": 0.8666227564630331,
+    "precision": 0.5033898305084745,
+    "recall": 0.5459558823529411,
+    "specificity": 0.9163971847061061,
+    "f1": 0.5238095238095238,
+    "roc_auc": 0.8451182153953459,
+    "pr_auc": 0.556943846074083,
+    "tn_fp_fn_tp": [
+     9635,
+     879,
+     741,
+     891
+    ],
+    "brier": 0.08392337709665298,
+    "roc_auc_95ci": [
+     0.828170408213267,
+     0.8600890650603744
+    ],
+    "f1_95ci": [
+     0.4868219868600878,
+     0.5534972527070071
+    ],
+    "not_calculated": NaN
+   },
+   {
+    "inputs": "lab",
+    "score": "Hybrid: 50% clinical + 50% ReLU neural network",
+    "threshold": 37.758454865930986,
+    "accuracy": 0.865223118722213,
+    "precision": 0.498597868760516,
+    "recall": 0.5447303921568627,
+    "specificity": 0.9149705155031387,
+    "f1": 0.5206442166910689,
+    "roc_auc": 0.823018130354672,
+    "pr_auc": 0.5252233511122572,
+    "tn_fp_fn_tp": [
+     9620,
+     894,
+     743,
+     889
+    ],
+    "brier": NaN,
+    "roc_auc_95ci": [
+     0.8045688218233819,
+     0.8416622386123584
+    ],
+    "f1_95ci": [
+     0.4919610919973338,
+     0.550571704576768
+    ],
+    "not_calculated": 0.0
+   },
+   {
+    "inputs": "lab",
+    "score": "XGBoost alone (calibrated %)",
+    "threshold": 29.82976842295723,
+    "accuracy": 0.8736209451671332,
+    "precision": 0.5295912141549726,
+    "recall": 0.5318627450980392,
+    "specificity": 0.9266692029674719,
+    "f1": 0.5307245490675634,
+    "roc_auc": 0.8529186807878943,
+    "pr_auc": 0.5625850387139689,
+    "tn_fp_fn_tp": [
+     9743,
+     771,
+     764,
+     868
+    ],
+    "brier": 0.0831734761595726,
+    "roc_auc_95ci": [
+     0.8360804019624863,
+     0.8676056029009924
+    ],
+    "f1_95ci": [
+     0.49584592921649884,
+     0.5621782217940529
+    ],
+    "not_calculated": NaN
+   },
+   {
+    "inputs": "lab",
+    "score": "Hybrid: 50% clinical + 50% XGBoost",
+    "threshold": 37.58606598645814,
+    "accuracy": 0.8640704758768318,
+    "precision": 0.49474266740453793,
+    "recall": 0.5477941176470589,
+    "specificity": 0.9131634011793799,
+    "f1": 0.5199185809828438,
+    "roc_auc": 0.8250466464881558,
+    "pr_auc": 0.5201942743134492,
+    "tn_fp_fn_tp": [
+     9601,
+     913,
+     738,
+     894
+    ],
+    "brier": NaN,
+    "roc_auc_95ci": [
+     0.8068980188648278,
+     0.842486781715473
+    ],
+    "f1_95ci": [
+     0.4899421879445523,
+     0.5531221492607739
+    ],
+    "not_calculated": 0.0
+   },
+   {
+    "inputs": "website",
+    "score": "ReLU neural network alone (calibrated %)",
+    "threshold": 25.915010071888034,
+    "accuracy": 0.8634118228223283,
+    "precision": 0.4925619834710744,
+    "recall": 0.5477941176470589,
+    "specificity": 0.9124025109377972,
+    "f1": 0.5187119234116623,
+    "roc_auc": 0.8395195877951713,
+    "pr_auc": 0.5477269177121514,
+    "tn_fp_fn_tp": [
+     9593,
+     921,
+     738,
+     894
+    ],
+    "brier": 0.08499665558338165,
+    "roc_auc_95ci": [
+     0.8239815290749518,
+     0.8560789935425611
+    ],
+    "f1_95ci": [
+     0.4854672679539295,
+     0.5506074940289711
+    ],
+    "not_calculated": NaN
+   },
+   {
+    "inputs": "website",
+    "score": "Hybrid: 50% clinical + 50% ReLU neural network",
+    "threshold": 39.69838767802498,
+    "accuracy": 0.8717273176354355,
+    "precision": 0.5239018087855297,
+    "recall": 0.49693627450980393,
+    "specificity": 0.9299029864941982,
+    "f1": 0.510062893081761,
+    "roc_auc": 0.8168307103134196,
+    "pr_auc": 0.5142370679998653,
+    "tn_fp_fn_tp": [
+     9777,
+     737,
+     821,
+     811
+    ],
+    "brier": NaN,
+    "roc_auc_95ci": [
+     0.7982129834270343,
+     0.8338338050107815
+    ],
+    "f1_95ci": [
+     0.48009562841530057,
+     0.5384384237708538
+    ],
+    "not_calculated": 0.0
+   },
+   {
+    "inputs": "website",
+    "score": "XGBoost alone (calibrated %)",
+    "threshold": 27.910163318929133,
+    "accuracy": 0.8675284044129755,
+    "precision": 0.5064935064935064,
+    "recall": 0.5496323529411765,
+    "specificity": 0.9168727411070953,
+    "f1": 0.5271818983250074,
+    "roc_auc": 0.847702625490942,
+    "pr_auc": 0.5563595036488883,
+    "tn_fp_fn_tp": [
+     9640,
+     874,
+     735,
+     897
+    ],
+    "brier": 0.0839897096157074,
+    "roc_auc_95ci": [
+     0.8325140403690413,
+     0.8629972327320121
+    ],
+    "f1_95ci": [
+     0.494824695358191,
+     0.5573399634243787
+    ],
+    "not_calculated": NaN
+   },
+   {
+    "inputs": "website",
+    "score": "Hybrid: 50% clinical + 50% XGBoost",
+    "threshold": 38.6439060072261,
+    "accuracy": 0.8678577309402272,
+    "precision": 0.5079271873165003,
+    "recall": 0.5300245098039216,
+    "specificity": 0.9202967471942173,
+    "f1": 0.5187406296851574,
+    "roc_auc": 0.8218720743956704,
+    "pr_auc": 0.5168163353547218,
+    "tn_fp_fn_tp": [
+     9676,
+     838,
+     767,
+     865
+    ],
+    "brier": NaN,
+    "roc_auc_95ci": [
+     0.8041426221977671,
+     0.8393623103673332
+    ],
+    "f1_95ci": [
+     0.48914665368781163,
+     0.5520158049868813
+    ],
+    "not_calculated": 0.0
+   }
+  ],
+  "weight_sensitivity": [
+   {
+    "inputs": "lab",
+    "ml": "ReLU neural network",
+    "clinical_weight": 0.0,
+    "dev_oof_roc_auc": 0.8450199838069019,
+    "test_roc_auc": 0.8451182153953459
+   },
+   {
+    "inputs": "lab",
+    "ml": "ReLU neural network",
+    "clinical_weight": 0.25,
+    "dev_oof_roc_auc": 0.8410638871083648,
+    "test_roc_auc": 0.8405452394006871
+   },
+   {
+    "inputs": "lab",
+    "ml": "ReLU neural network",
+    "clinical_weight": 0.5,
+    "dev_oof_roc_auc": 0.8259114610831967,
+    "test_roc_auc": 0.823018130354672
+   },
+   {
+    "inputs": "lab",
+    "ml": "ReLU neural network",
+    "clinical_weight": 0.75,
+    "dev_oof_roc_auc": 0.7980505924436395,
+    "test_roc_auc": 0.7968411981969885
+   },
+   {
+    "inputs": "lab",
+    "ml": "ReLU neural network",
+    "clinical_weight": 1.0,
+    "dev_oof_roc_auc": 0.7502516758172607,
+    "test_roc_auc": 0.7502629547158411
+   },
+   {
+    "inputs": "lab",
+    "ml": "XGBoost",
+    "clinical_weight": 0.0,
+    "dev_oof_roc_auc": 0.8471252756165735,
+    "test_roc_auc": 0.8529186807878943
+   },
+   {
+    "inputs": "lab",
+    "ml": "XGBoost",
+    "clinical_weight": 0.25,
+    "dev_oof_roc_auc": 0.8401340610999777,
+    "test_roc_auc": 0.8437917860219986
+   },
+   {
+    "inputs": "lab",
+    "ml": "XGBoost",
+    "clinical_weight": 0.5,
+    "dev_oof_roc_auc": 0.8243198199638009,
+    "test_roc_auc": 0.8250466464881558
+   },
+   {
+    "inputs": "lab",
+    "ml": "XGBoost",
+    "clinical_weight": 0.75,
+    "dev_oof_roc_auc": 0.7979919195756118,
+    "test_roc_auc": 0.7985385732189013
+   },
+   {
+    "inputs": "lab",
+    "ml": "XGBoost",
+    "clinical_weight": 1.0,
+    "dev_oof_roc_auc": 0.7502516758172607,
+    "test_roc_auc": 0.7502629547158411
+   },
+   {
+    "inputs": "website",
+    "ml": "ReLU neural network",
+    "clinical_weight": 0.0,
+    "dev_oof_roc_auc": 0.8423395234451744,
+    "test_roc_auc": 0.8395195877951713
+   },
+   {
+    "inputs": "website",
+    "ml": "ReLU neural network",
+    "clinical_weight": 0.25,
+    "dev_oof_roc_auc": 0.8369341566061504,
+    "test_roc_auc": 0.8324483088841396
+   },
+   {
+    "inputs": "website",
+    "ml": "ReLU neural network",
+    "clinical_weight": 0.5,
+    "dev_oof_roc_auc": 0.8227635905440754,
+    "test_roc_auc": 0.8168307103134196
+   },
+   {
+    "inputs": "website",
+    "ml": "ReLU neural network",
+    "clinical_weight": 0.75,
+    "dev_oof_roc_auc": 0.7977647677828698,
+    "test_roc_auc": 0.7938403265767027
+   },
+   {
+    "inputs": "website",
+    "ml": "ReLU neural network",
+    "clinical_weight": 1.0,
+    "dev_oof_roc_auc": 0.7502516758172607,
+    "test_roc_auc": 0.7502629547158411
+   },
+   {
+    "inputs": "website",
+    "ml": "XGBoost",
+    "clinical_weight": 0.0,
+    "dev_oof_roc_auc": 0.8439228186549969,
+    "test_roc_auc": 0.847702625490942
+   },
+   {
+    "inputs": "website",
+    "ml": "XGBoost",
+    "clinical_weight": 0.25,
+    "dev_oof_roc_auc": 0.8373295447410674,
+    "test_roc_auc": 0.8390960745150258
+   },
+   {
+    "inputs": "website",
+    "ml": "XGBoost",
+    "clinical_weight": 0.5,
+    "dev_oof_roc_auc": 0.822601880742428,
+    "test_roc_auc": 0.8218720743956704
+   },
+   {
+    "inputs": "website",
+    "ml": "XGBoost",
+    "clinical_weight": 0.75,
+    "dev_oof_roc_auc": 0.7974729802292377,
+    "test_roc_auc": 0.7969499467563325
+   },
+   {
+    "inputs": "website",
+    "ml": "XGBoost",
+    "clinical_weight": 1.0,
+    "dev_oof_roc_auc": 0.7502516758172607,
+    "test_roc_auc": 0.7502629547158411
+   }
+  ]
+ }
+}

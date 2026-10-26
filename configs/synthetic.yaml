@@ -10,6 +10,8 @@ data_root: data/synthetic/mimic-iv-synthetic
 processed_dir: data/processed_synthetic
 reports_dir: reports/synthetic
 
+dataset_description: "Cohort of 40,000 patients simulated from the MIMIC-IV schema and distributions"
+
 report:
   title: Synthetic data report
   note: "Trained on simulated patients generated from the 100-patient demo. The data holds no more real medical information than those 100 patients, so these scores do not show that a model works on real patients."

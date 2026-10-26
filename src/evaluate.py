@@ -81,10 +81,18 @@ def _bootstrap_ci(y, proba, n_classes, n_samples, seed):
     return np.nanpercentile(values, 2.5), np.nanpercentile(values, 97.5)
 
 
-def _fit_table(train_mean, val_mean, primary):
+def chance_score(y, n_classes):
+    """Primary score of always predicting the most common class: the level that means 'learned nothing'."""
+    if n_classes == 2:
+        return 0.5  # ROC-AUC of a constant prediction
+    majority = np.bincount(y, minlength=n_classes).argmax()
+    return f1_score(y, np.full(len(y), majority), labels=np.arange(n_classes), average="macro", zero_division=0)
+
+
+def _fit_table(train_mean, val_mean, primary, chance):
     """Training score next to validation score for each model, with a plain-language reading."""
     rows = []
-    dummy_train = train_mean.loc["majority_dummy", primary]
+    dummy_train = chance
     for model in train_mean.index:
         row = {"model": model}
         for metric in ["accuracy", "f1", "roc_auc"]:
@@ -189,7 +197,7 @@ def run_task(features, y, class_names, cfg):
     result["std"] = val_folds.groupby("model")[metric_cols].std().loc[order]
     result["primary_metric"] = primary_name
     result["fit"] = _fit_table(train_folds.groupby("model")[metric_cols].mean().loc[order],
-                               result["mean"], primary_name)
+                               result["mean"], primary_name, chance_score(y, n_classes))
 
     result["loss_curves"] = loss_curves
     with_val = [(t, v) for t, v in loss_curves if v]

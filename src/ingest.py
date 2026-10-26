@@ -1,16 +1,47 @@
 """Read the raw MIMIC-IV .csv.gz files."""
+import hashlib
+import time
 from pathlib import Path
 
 import pandas as pd
 
 
+def table_path(data_root, name):
+    """Path of a table, compressed (.csv.gz, as distributed) or unzipped (.csv)."""
+    for suffix in (".csv.gz", ".csv"):
+        path = Path(data_root) / f"{name}{suffix}"
+        if path.exists():
+            return path
+    raise FileNotFoundError(f"{name}.csv.gz or {name}.csv not found in {data_root}")
+
+
 def load_table(data_root, name, usecols=None, parse_dates=None, dtype=None):
     """Load one table, e.g. name="hosp/patients"."""
-    path = Path(data_root) / f"{name}.csv.gz"
-    return pd.read_csv(path, usecols=usecols, parse_dates=parse_dates, dtype=dtype)
+    return pd.read_csv(table_path(data_root, name), usecols=usecols, parse_dates=parse_dates, dtype=dtype)
 
 
 def load_labs(data_root, itemids, chunksize=1_000_000):
+    """The filtered lab results, from a local cache when one exists for this exact file and item list.
+
+    Reading the full labevents file takes many minutes; the filtered result is small, so it is
+    saved once under data/cache/ (never committed) and reused by later runs and by tuning.
+    """
+    path = table_path(data_root, "hosp/labevents")
+    stat = path.stat()
+    key = hashlib.sha1(f"{path.resolve()}|{stat.st_size}|{stat.st_mtime_ns}|{sorted(itemids)}".encode()).hexdigest()[:16]
+    cache = Path(__file__).resolve().parent.parent / "data" / "cache" / f"labs_{key}.pkl"
+    if cache.exists():
+        print(f"Lab results loaded from cache {cache.name}")
+        return pd.read_pickle(cache)
+    started = time.time()
+    labs = _read_labs(path, itemids, chunksize)
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    labs.to_pickle(cache)
+    print(f"Read {path.name} in {(time.time() - started) / 60:.1f} min; {len(labs):,} lab results kept and cached")
+    return labs
+
+
+def _read_labs(path, itemids, chunksize):
     """Load only the wanted lab items from hosp/labevents, kept as small as possible in memory.
 
     The file is read in chunks and filtered as it goes, so the same code works
@@ -21,7 +52,6 @@ def load_labs(data_root, itemids, chunksize=1_000_000):
     number (urine protein written as "NEG" or "TR"). The text columns are then
     stored as categories, which cost about one byte per row.
     """
-    path = Path(data_root) / "hosp" / "labevents.csv.gz"
     cols = ["subject_id", "itemid", "charttime", "value", "valuenum", "valueuom", "comments"]
     itemids = set(itemids)
     parts = []
@@ -43,6 +73,15 @@ def load_labs(data_root, itemids, chunksize=1_000_000):
     return labs
 
 
+def load_optional(data_root, name, **kwargs):
+    """Load a table that the pipeline can do without; None if it is not there."""
+    try:
+        return load_table(data_root, name, **kwargs)
+    except FileNotFoundError:
+        print(f"Note: {name} not found; its features are left out.")
+        return None
+
+
 def load_all(cfg):
     """Load every table the pipeline needs into a dict of DataFrames."""
     root = cfg["data_root"]
@@ -61,7 +100,8 @@ def load_all(cfg):
         ),
         "labs": load_labs(root, itemids),
         "omr": load_table(root, "hosp/omr", parse_dates=["chartdate"], dtype={"result_value": "string"}),
-        "prescriptions": load_table(
+        # Optional: without it the medication features are left out.
+        "prescriptions": load_optional(
             root, "hosp/prescriptions",
             usecols=["subject_id", "starttime", "drug"],
             parse_dates=["starttime"],

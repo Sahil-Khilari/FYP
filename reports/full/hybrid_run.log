@@ -1,0 +1,12 @@
+Lab results loaded from cache labs_028e785547ae950b.pkl
+Note: hosp/prescriptions not found; its features are left out.
+48614 patients, 280616 prediction points (1.8 min)
+  B_onset lab relu_mlp: ML F1 0.607 AUC 0.871 | hybrid F1 0.594 AUC 0.852 (6.1 min)
+  B_onset lab xgboost: ML F1 0.628 AUC 0.884 | hybrid F1 0.612 AUC 0.862 (6.7 min)
+  B_onset website relu_mlp: ML F1 0.605 AUC 0.875 | hybrid F1 0.586 AUC 0.854 (19.3 min)
+  B_onset website xgboost: ML F1 0.612 AUC 0.879 | hybrid F1 0.597 AUC 0.858 (19.8 min)
+  C_progression lab relu_mlp: ML F1 0.524 AUC 0.845 | hybrid F1 0.521 AUC 0.823 (23.0 min)
+  C_progression lab xgboost: ML F1 0.531 AUC 0.853 | hybrid F1 0.520 AUC 0.825 (23.4 min)
+  C_progression website relu_mlp: ML F1 0.519 AUC 0.840 | hybrid F1 0.510 AUC 0.817 (32.6 min)
+  C_progression website xgboost: ML F1 0.527 AUC 0.848 | hybrid F1 0.519 AUC 0.822 (33.0 min)
+Written to C:\Users\khila\OneDrive\Desktop\FYP\reports\full\hybrid and C:\Users\khila\OneDrive\Desktop\FYP\backend\model\hybrid (33.0 min)

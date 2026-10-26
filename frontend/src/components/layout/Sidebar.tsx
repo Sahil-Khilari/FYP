@@ -1,10 +1,11 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { Activity, BarChart3, BookOpenText, HeartPulse, LogOut, Stethoscope } from "lucide-react";
 import { cn } from "../../utils/cn";
 import { paths } from "../../routes/paths";
 import { primaryNavItems, accountNavItems } from "./navItems";
-import { SAMPLE_PATIENT } from "../../data/sampleContent";
 import { useLatestAssessment } from "../../data/assessmentStore";
+import { signOut, useUser } from "../../auth/session";
+import { displayName } from "../../utils/format";
 
 function insightLinks(id: string) {
   return [
@@ -35,6 +36,13 @@ function NavItemLink({ to, label, icon: Icon, onClick }: { to: string; label: st
 
 export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const latest = useLatestAssessment();
+  const user = useUser();
+  const navigate = useNavigate();
+  async function logout() {
+    onNavigate?.();
+    await signOut();
+    navigate(paths.login, { replace: true });
+  }
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-2.5 px-2 pb-6 pt-1">
@@ -42,7 +50,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           <Stethoscope className="h-5 w-5" />
         </div>
         <div>
-          <p className="font-display text-sm font-bold leading-tight text-ink-900">CKD Assessment</p>
+          <p className="font-display text-sm font-bold leading-tight text-ink-900">RenalSense</p>
           <p className="text-[11px] leading-tight text-ink-400">Clinical Decision Support</p>
         </div>
       </div>
@@ -54,14 +62,16 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           ))}
         </div>
 
-        <div>
-          <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wide text-ink-400">Latest Assessment</p>
-          <div className="space-y-1">
-            {insightLinks(latest.assessment_id).map((item) => (
-              <NavItemLink key={item.label} to={item.to} label={item.label} icon={item.icon} onClick={onNavigate} />
-            ))}
+        {latest && (
+          <div>
+            <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wide text-ink-400">Latest Assessment</p>
+            <div className="space-y-1">
+              {insightLinks(latest.assessment_id).map((item) => (
+                <NavItemLink key={item.label} to={item.to} label={item.label} icon={item.icon} onClick={onNavigate} />
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         <div>
           <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wide text-ink-400">Account</p>
@@ -76,21 +86,21 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       <div className="mt-4 border-t border-ink-200 pt-4">
         <div className="mb-3 flex items-center gap-2.5 rounded-lg bg-ink-50 px-3 py-2.5">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-forest-100 text-xs font-bold text-forest-700">
-            {SAMPLE_PATIENT.name.slice(0, 1).toUpperCase()}
+            {user.name.slice(0, 1).toUpperCase()}
           </div>
           <div className="min-w-0">
-            <p className="truncate text-sm font-medium text-ink-800">{SAMPLE_PATIENT.name}</p>
-            <p className="truncate text-xs text-ink-400">{SAMPLE_PATIENT.email}</p>
+            <p className="truncate text-sm font-medium text-ink-800">{displayName(user.name)}</p>
+            <p className="truncate text-xs text-ink-400">{user.email}</p>
           </div>
         </div>
-        <NavLink
-          to={paths.landing}
-          onClick={onNavigate}
+        <button
+          type="button"
+          onClick={() => void logout()}
           className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-ink-500 transition-colors hover:bg-[var(--color-risk-very_high-bg)] hover:text-[var(--color-risk-very_high)]"
         >
           <LogOut className="h-5 w-5" />
           Logout
-        </NavLink>
+        </button>
       </div>
     </div>
   );
@@ -98,7 +108,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
 export function Sidebar() {
   return (
-    <aside className="hidden w-72 shrink-0 border-r border-ink-200 bg-surface-raised px-4 py-5 lg:flex">
+    <aside className="sticky top-0 hidden h-screen w-72 shrink-0 border-r border-ink-200 bg-surface-raised px-4 py-5 lg:flex">
       <SidebarContent />
     </aside>
   );

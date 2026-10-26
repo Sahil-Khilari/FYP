@@ -74,7 +74,7 @@ Largest class is 1.6 times the smallest. Handled by: class-weighted loss in the 
 
 ### 3. Overfitting vs. underfitting
 
-Each model is scored on the patients it trained on and on the held-out patients. Reading: **overfitting** when the training f1 beats validation by more than 0.15; **underfitting** when the training f1 is within 0.15 of the dummy's; otherwise **balanced**.
+Each model is scored on the patients it trained on and on the held-out patients. Reading: **overfitting** when the training f1 beats validation by more than 0.15; **underfitting** when the training f1 is within 0.15 of always predicting the most common class; otherwise **balanced**.
 
 | model | accuracy_train | accuracy_validation | f1_train | f1_validation | roc_auc_train | roc_auc_validation | f1_gap | reading |
 |---|---|---|---|---|---|---|---|---|
@@ -213,7 +213,7 @@ Largest class is 5.0 times the smallest. Handled by: class-weighted loss in the 
 
 ### 3. Overfitting vs. underfitting
 
-Each model is scored on the patients it trained on and on the held-out patients. Reading: **overfitting** when the training roc_auc beats validation by more than 0.15; **underfitting** when the training roc_auc is within 0.15 of the dummy's; otherwise **balanced**.
+Each model is scored on the patients it trained on and on the held-out patients. Reading: **overfitting** when the training roc_auc beats validation by more than 0.15; **underfitting** when the training roc_auc is within 0.15 of always predicting the most common class; otherwise **balanced**.
 
 | model | accuracy_train | accuracy_validation | f1_train | f1_validation | roc_auc_train | roc_auc_validation | roc_auc_gap | reading |
 |---|---|---|---|---|---|---|---|---|

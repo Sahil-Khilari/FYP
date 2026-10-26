@@ -4,9 +4,11 @@ Usage (from the FYP folder):
     python -m src.run --config configs/demo.yaml
 """
 import argparse
+from pathlib import Path
 import pandas as pd
 
 from . import cohort as cohorts
+from .checkpoints import save_models
 from .config import PROJECT_ROOT, load_config
 from .evaluate import FIT_GAP, run_task, score_final
 from .features import build_features
@@ -110,7 +112,8 @@ def _task_sections(name, res, figures_dir):
         "", "### 3. Overfitting vs. underfitting", "",
         "Each model is scored on the patients it trained on and on the held-out patients. "
         f"Reading: **overfitting** when the training {primary} beats validation by more than {FIT_GAP}; "
-        f"**underfitting** when the training {primary} is within {FIT_GAP} of the dummy's; otherwise **balanced**.", "",
+        f"**underfitting** when the training {primary} is within {FIT_GAP} of always predicting the most common class; "
+        "otherwise **balanced**.", "",
         _table(res["fit"]), "",
         "The reading is a mechanical rule. A perfect training score next to a much lower validation score "
         "means the model memorized the training patients, whatever the label says.",
@@ -203,8 +206,13 @@ def main():
     processed_dir = PROJECT_ROOT / cfg["processed_dir"]
     reports_dir = PROJECT_ROOT / cfg["reports_dir"]
     figures_dir = reports_dir / "figures"
+    models_dir = PROJECT_ROOT / "models" / Path(args.config).stem
     processed_dir.mkdir(parents=True, exist_ok=True)
     figures_dir.mkdir(parents=True, exist_ok=True)
+
+    if cfg["mlp"].get("device") == "cuda":
+        import torch
+        torch.set_num_threads(2)  # the GPU does the training; keep the CPU load low
 
     tables = load_all(cfg)
     egfr = build_egfr(tables["labs"], tables["patients"], cfg)
@@ -245,6 +253,9 @@ def main():
             res["checks"]["No creatinine or eGFR column among the inputs"] = not leaked
         print(res["mean"].round(3).to_string())
         metric_rows.append(res["folds"].assign(task=name))
+        saved = save_models(res["final"]["models"], res["final"]["preprocessor"], res["final"]["columns"],
+                            class_names, models_dir, name)
+        print(f"  saved to {models_dir}: {', '.join(saved)}")
         if "test" in res:
             print("held-out test set:")
             print(res["test"].round(3).to_string())

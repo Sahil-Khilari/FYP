@@ -1,0 +1,486 @@
+{
+ "weights": {
+  "clinical": 0.5,
+  "ml": 0.5
+ },
+ "criteria": [
+  "egfr_below_60",
+  "egfr_below_30",
+  "egfr_fell_20pct",
+  "rapid_decline",
+  "proteinuria",
+  "hyperkalemia",
+  "acidosis",
+  "anemia",
+  "high_phosphate",
+  "low_albumin",
+  "diabetes",
+  "hypertension"
+ ],
+ "tasks": {
+  "B_onset": {
+   "lab_relu_mlp": {
+    "model_file": "B_onset_lab_relu_mlp.json",
+    "columns": [
+     "age",
+     "female",
+     "creatinine_last",
+     "egfr_last",
+     "bun_last",
+     "albumin_last",
+     "sodium_last",
+     "potassium_last",
+     "hemoglobin_last",
+     "sbp_mean",
+     "dbp_mean",
+     "bmi_last",
+     "weight_kg_last",
+     "height_cm_last",
+     "dx_hypertension",
+     "dx_diabetes",
+     "dx_cardiovascular",
+     "chloride_last",
+     "bicarbonate_last",
+     "anion_gap_last",
+     "hematocrit_last",
+     "glucose_last",
+     "phosphate_last",
+     "calcium_last",
+     "hba1c_last",
+     "urine_protein_last",
+     "n_followups",
+     "years_followed",
+     "egfr_prev",
+     "days_since_prev",
+     "egfr_change_prev",
+     "egfr_rate_prev",
+     "egfr_usual_12m",
+     "egfr_change_usual_pct",
+     "egfr_best_12m",
+     "days_since_best_12m",
+     "egfr_trend_per_year"
+    ],
+    "ml_threshold_pct": 30.402600229350934,
+    "hybrid_threshold": 27.4441298057643,
+    "bands": [
+     [
+      "lower concern",
+      0.0
+     ],
+     [
+      "moderate",
+      13.72206490288215
+     ],
+     [
+      "high",
+      27.4441298057643
+     ],
+     [
+      "very high",
+      63.72206490288215
+     ]
+    ]
+   },
+   "lab_xgboost": {
+    "model_file": "B_onset_lab_xgboost.json",
+    "columns": [
+     "age",
+     "female",
+     "creatinine_last",
+     "egfr_last",
+     "bun_last",
+     "albumin_last",
+     "sodium_last",
+     "potassium_last",
+     "hemoglobin_last",
+     "sbp_mean",
+     "dbp_mean",
+     "bmi_last",
+     "weight_kg_last",
+     "height_cm_last",
+     "dx_hypertension",
+     "dx_diabetes",
+     "dx_cardiovascular",
+     "chloride_last",
+     "bicarbonate_last",
+     "anion_gap_last",
+     "hematocrit_last",
+     "glucose_last",
+     "phosphate_last",
+     "calcium_last",
+     "hba1c_last",
+     "urine_protein_last",
+     "n_followups",
+     "years_followed",
+     "egfr_prev",
+     "days_since_prev",
+     "egfr_change_prev",
+     "egfr_rate_prev",
+     "egfr_usual_12m",
+     "egfr_change_usual_pct",
+     "egfr_best_12m",
+     "days_since_best_12m",
+     "egfr_trend_per_year"
+    ],
+    "ml_threshold_pct": 32.54590792391719,
+    "hybrid_threshold": 26.78574180118857,
+    "bands": [
+     [
+      "lower concern",
+      0.0
+     ],
+     [
+      "moderate",
+      13.392870900594286
+     ],
+     [
+      "high",
+      26.78574180118857
+     ],
+     [
+      "very high",
+      63.39287090059429
+     ]
+    ]
+   },
+   "website_relu_mlp": {
+    "model_file": "B_onset_website_relu_mlp.json",
+    "columns": [
+     "age",
+     "female",
+     "creatinine_last",
+     "egfr_last",
+     "bun_last",
+     "albumin_last",
+     "sodium_last",
+     "potassium_last",
+     "hemoglobin_last",
+     "sbp_mean",
+     "dbp_mean",
+     "bmi_last",
+     "weight_kg_last",
+     "height_cm_last",
+     "dx_hypertension",
+     "dx_diabetes",
+     "dx_cardiovascular",
+     "n_followups",
+     "years_followed",
+     "egfr_prev",
+     "days_since_prev",
+     "egfr_change_prev",
+     "egfr_rate_prev",
+     "egfr_usual_12m",
+     "egfr_change_usual_pct",
+     "egfr_best_12m",
+     "days_since_best_12m",
+     "egfr_trend_per_year"
+    ],
+    "ml_threshold_pct": 30.47397228842401,
+    "hybrid_threshold": 26.974239019744164,
+    "bands": [
+     [
+      "lower concern",
+      0.0
+     ],
+     [
+      "moderate",
+      13.487119509872082
+     ],
+     [
+      "high",
+      26.974239019744164
+     ],
+     [
+      "very high",
+      63.48711950987208
+     ]
+    ]
+   },
+   "website_xgboost": {
+    "model_file": "B_onset_website_xgboost.json",
+    "columns": [
+     "age",
+     "female",
+     "creatinine_last",
+     "egfr_last",
+     "bun_last",
+     "albumin_last",
+     "sodium_last",
+     "potassium_last",
+     "hemoglobin_last",
+     "sbp_mean",
+     "dbp_mean",
+     "bmi_last",
+     "weight_kg_last",
+     "height_cm_last",
+     "dx_hypertension",
+     "dx_diabetes",
+     "dx_cardiovascular",
+     "n_followups",
+     "years_followed",
+     "egfr_prev",
+     "days_since_prev",
+     "egfr_change_prev",
+     "egfr_rate_prev",
+     "egfr_usual_12m",
+     "egfr_change_usual_pct",
+     "egfr_best_12m",
+     "days_since_best_12m",
+     "egfr_trend_per_year"
+    ],
+    "ml_threshold_pct": 28.384286309135597,
+    "hybrid_threshold": 25.69917917109874,
+    "bands": [
+     [
+      "lower concern",
+      0.0
+     ],
+     [
+      "moderate",
+      12.84958958554937
+     ],
+     [
+      "high",
+      25.69917917109874
+     ],
+     [
+      "very high",
+      62.84958958554937
+     ]
+    ]
+   }
+  },
+  "C_progression": {
+   "lab_relu_mlp": {
+    "model_file": "C_progression_lab_relu_mlp.json",
+    "columns": [
+     "age",
+     "female",
+     "creatinine_last",
+     "egfr_last",
+     "bun_last",
+     "albumin_last",
+     "sodium_last",
+     "potassium_last",
+     "hemoglobin_last",
+     "sbp_mean",
+     "dbp_mean",
+     "bmi_last",
+     "weight_kg_last",
+     "height_cm_last",
+     "dx_hypertension",
+     "dx_diabetes",
+     "dx_cardiovascular",
+     "chloride_last",
+     "bicarbonate_last",
+     "anion_gap_last",
+     "hematocrit_last",
+     "glucose_last",
+     "phosphate_last",
+     "calcium_last",
+     "hba1c_last",
+     "urine_protein_last",
+     "n_followups",
+     "years_followed",
+     "egfr_prev",
+     "days_since_prev",
+     "egfr_change_prev",
+     "egfr_rate_prev",
+     "egfr_usual_12m",
+     "egfr_change_usual_pct",
+     "egfr_best_12m",
+     "days_since_best_12m",
+     "egfr_trend_per_year"
+    ],
+    "ml_threshold_pct": 28.670018530883766,
+    "hybrid_threshold": 37.758454865930986,
+    "bands": [
+     [
+      "lower concern",
+      0.0
+     ],
+     [
+      "moderate",
+      18.879227432965493
+     ],
+     [
+      "high",
+      37.758454865930986
+     ],
+     [
+      "very high",
+      68.8792274329655
+     ]
+    ]
+   },
+   "lab_xgboost": {
+    "model_file": "C_progression_lab_xgboost.json",
+    "columns": [
+     "age",
+     "female",
+     "creatinine_last",
+     "egfr_last",
+     "bun_last",
+     "albumin_last",
+     "sodium_last",
+     "potassium_last",
+     "hemoglobin_last",
+     "sbp_mean",
+     "dbp_mean",
+     "bmi_last",
+     "weight_kg_last",
+     "height_cm_last",
+     "dx_hypertension",
+     "dx_diabetes",
+     "dx_cardiovascular",
+     "chloride_last",
+     "bicarbonate_last",
+     "anion_gap_last",
+     "hematocrit_last",
+     "glucose_last",
+     "phosphate_last",
+     "calcium_last",
+     "hba1c_last",
+     "urine_protein_last",
+     "n_followups",
+     "years_followed",
+     "egfr_prev",
+     "days_since_prev",
+     "egfr_change_prev",
+     "egfr_rate_prev",
+     "egfr_usual_12m",
+     "egfr_change_usual_pct",
+     "egfr_best_12m",
+     "days_since_best_12m",
+     "egfr_trend_per_year"
+    ],
+    "ml_threshold_pct": 29.82976842295723,
+    "hybrid_threshold": 37.58606598645814,
+    "bands": [
+     [
+      "lower concern",
+      0.0
+     ],
+     [
+      "moderate",
+      18.79303299322907
+     ],
+     [
+      "high",
+      37.58606598645814
+     ],
+     [
+      "very high",
+      68.79303299322908
+     ]
+    ]
+   },
+   "website_relu_mlp": {
+    "model_file": "C_progression_website_relu_mlp.json",
+    "columns": [
+     "age",
+     "female",
+     "creatinine_last",
+     "egfr_last",
+     "bun_last",
+     "albumin_last",
+     "sodium_last",
+     "potassium_last",
+     "hemoglobin_last",
+     "sbp_mean",
+     "dbp_mean",
+     "bmi_last",
+     "weight_kg_last",
+     "height_cm_last",
+     "dx_hypertension",
+     "dx_diabetes",
+     "dx_cardiovascular",
+     "n_followups",
+     "years_followed",
+     "egfr_prev",
+     "days_since_prev",
+     "egfr_change_prev",
+     "egfr_rate_prev",
+     "egfr_usual_12m",
+     "egfr_change_usual_pct",
+     "egfr_best_12m",
+     "days_since_best_12m",
+     "egfr_trend_per_year"
+    ],
+    "ml_threshold_pct": 25.915010071888034,
+    "hybrid_threshold": 39.69838767802498,
+    "bands": [
+     [
+      "lower concern",
+      0.0
+     ],
+     [
+      "moderate",
+      19.84919383901249
+     ],
+     [
+      "high",
+      39.69838767802498
+     ],
+     [
+      "very high",
+      69.84919383901249
+     ]
+    ]
+   },
+   "website_xgboost": {
+    "model_file": "C_progression_website_xgboost.json",
+    "columns": [
+     "age",
+     "female",
+     "creatinine_last",
+     "egfr_last",
+     "bun_last",
+     "albumin_last",
+     "sodium_last",
+     "potassium_last",
+     "hemoglobin_last",
+     "sbp_mean",
+     "dbp_mean",
+     "bmi_last",
+     "weight_kg_last",
+     "height_cm_last",
+     "dx_hypertension",
+     "dx_diabetes",
+     "dx_cardiovascular",
+     "n_followups",
+     "years_followed",
+     "egfr_prev",
+     "days_since_prev",
+     "egfr_change_prev",
+     "egfr_rate_prev",
+     "egfr_usual_12m",
+     "egfr_change_usual_pct",
+     "egfr_best_12m",
+     "days_since_best_12m",
+     "egfr_trend_per_year"
+    ],
+    "ml_threshold_pct": 27.910163318929133,
+    "hybrid_threshold": 38.6439060072261,
+    "bands": [
+     [
+      "lower concern",
+      0.0
+     ],
+     [
+      "moderate",
+      19.32195300361305
+     ],
+     [
+      "high",
+      38.6439060072261
+     ],
+     [
+      "very high",
+      69.32195300361305
+     ]
+    ]
+   }
+  }
+ }
+}

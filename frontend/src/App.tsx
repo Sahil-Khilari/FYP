@@ -1,37 +1,53 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { lazy, Suspense, useLayoutEffect } from "react";
+import { BrowserRouter, Route, Routes, useLocation, useNavigationType } from "react-router-dom";
+import { PageLoader } from "./components/ui/PageLoader";
 import { AppLayout } from "./layouts/AppLayout";
 import { AuthLayout } from "./layouts/AuthLayout";
 import { paths } from "./routes/paths";
 
-import { LandingPage } from "./pages/LandingPage";
-import { LoginPage } from "./pages/auth/LoginPage";
-import { SignupPage } from "./pages/auth/SignupPage";
-import { ForgotPasswordPage } from "./pages/auth/ForgotPasswordPage";
+// Pages are loaded when first opened, so the first visit downloads only what it shows.
+const LandingPage = lazy(() => import("./pages/LandingPage").then((m) => ({ default: m.LandingPage })));
+const LoginPage = lazy(() => import("./pages/auth/LoginPage").then((m) => ({ default: m.LoginPage })));
+const SignupPage = lazy(() => import("./pages/auth/SignupPage").then((m) => ({ default: m.SignupPage })));
+const ForgotPasswordPage = lazy(() => import("./pages/auth/ForgotPasswordPage").then((m) => ({ default: m.ForgotPasswordPage })));
+const ResetPasswordPage = lazy(() => import("./pages/auth/ResetPasswordPage").then((m) => ({ default: m.ResetPasswordPage })));
+const DashboardPage = lazy(() => import("./pages/dashboard/DashboardPage").then((m) => ({ default: m.DashboardPage })));
+const ChooseInputMethodPage = lazy(() => import("./pages/assessment/ChooseInputMethodPage").then((m) => ({ default: m.ChooseInputMethodPage })));
+const ManualEntryPage = lazy(() => import("./pages/assessment/ManualEntryPage").then((m) => ({ default: m.ManualEntryPage })));
+const UploadReportPage = lazy(() => import("./pages/assessment/UploadReportPage").then((m) => ({ default: m.UploadReportPage })));
+const ReviewConfirmPage = lazy(() => import("./pages/assessment/ReviewConfirmPage").then((m) => ({ default: m.ReviewConfirmPage })));
+const PredictionPage = lazy(() => import("./pages/assessment/PredictionPage").then((m) => ({ default: m.PredictionPage })));
+const ExplanationPage = lazy(() => import("./pages/assessment/ExplanationPage").then((m) => ({ default: m.ExplanationPage })));
+const UnderstandPage = lazy(() => import("./pages/assessment/UnderstandPage").then((m) => ({ default: m.UnderstandPage })));
+const RiskFactorsPage = lazy(() => import("./pages/assessment/RiskFactorsPage").then((m) => ({ default: m.RiskFactorsPage })));
+const OutcomePage = lazy(() => import("./pages/assessment/OutcomePage").then((m) => ({ default: m.OutcomePage })));
+const SummaryPage = lazy(() => import("./pages/assessment/SummaryPage").then((m) => ({ default: m.SummaryPage })));
+const HistoryPage = lazy(() => import("./pages/history/HistoryPage").then((m) => ({ default: m.HistoryPage })));
+const HistoryDetailPage = lazy(() => import("./pages/history/HistoryDetailPage").then((m) => ({ default: m.HistoryDetailPage })));
+const ComparePage = lazy(() => import("./pages/history/ComparePage").then((m) => ({ default: m.ComparePage })));
+const ProfilePage = lazy(() => import("./pages/profile/ProfilePage").then((m) => ({ default: m.ProfilePage })));
+const SettingsPage = lazy(() => import("./pages/settings/SettingsPage").then((m) => ({ default: m.SettingsPage })));
+const ModelPerformancePage = lazy(() => import("./pages/performance/ModelPerformancePage").then((m) => ({ default: m.ModelPerformancePage })));
+const NotFoundPage = lazy(() => import("./pages/NotFoundPage").then((m) => ({ default: m.NotFoundPage })));
 
-import { DashboardPage } from "./pages/dashboard/DashboardPage";
-import { ChooseInputMethodPage } from "./pages/assessment/ChooseInputMethodPage";
-import { ManualEntryPage } from "./pages/assessment/ManualEntryPage";
-import { UploadReportPage } from "./pages/assessment/UploadReportPage";
-import { ReviewConfirmPage } from "./pages/assessment/ReviewConfirmPage";
-import { PredictionPage } from "./pages/assessment/PredictionPage";
-import { ExplanationPage } from "./pages/assessment/ExplanationPage";
-import { RiskFactorsPage } from "./pages/assessment/RiskFactorsPage";
-import { OutcomePage } from "./pages/assessment/OutcomePage";
-import { SummaryPage } from "./pages/assessment/SummaryPage";
-import { HistoryPage } from "./pages/history/HistoryPage";
-import { HistoryDetailPage } from "./pages/history/HistoryDetailPage";
-import { ComparePage } from "./pages/history/ComparePage";
-import { ProfilePage } from "./pages/profile/ProfilePage";
-import { SettingsPage } from "./pages/settings/SettingsPage";
-import { ModelPerformancePage } from "./pages/performance/ModelPerformancePage";
-import { NotFoundPage } from "./pages/NotFoundPage";
+/** Opens each new page at the top; Back and Forward keep the browser's own scroll position. */
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  const navigationType = useNavigationType();
+  useLayoutEffect(() => {
+    if (navigationType !== "POP") window.scrollTo(0, 0);
+  }, [pathname, navigationType]);
+  return null;
+}
 
-// Every route below is publicly reachable; there is no login or server.
-// Assessments are computed in the browser by the trained models (src/model)
-// and saved in this browser's storage (src/data/assessmentStore.ts).
+// The landing and account pages are public; every page inside AppLayout needs a signed-in
+// user. Accounts, assessments and the model results come from the RenalSense server
+// (backend/), which runs the trained models and keeps everything in its database.
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
+      <Suspense fallback={<PageLoader />}>
       <Routes>
         <Route path={paths.landing} element={<LandingPage />} />
 
@@ -39,6 +55,7 @@ export default function App() {
           <Route path={paths.login} element={<LoginPage />} />
           <Route path={paths.signup} element={<SignupPage />} />
           <Route path={paths.forgotPassword} element={<ForgotPasswordPage />} />
+          <Route path={paths.resetPassword} element={<ResetPasswordPage />} />
         </Route>
 
         <Route element={<AppLayout />}>
@@ -50,6 +67,7 @@ export default function App() {
           <Route path={paths.ocrReview} element={<ReviewConfirmPage />} />
 
           <Route path="/assessments/:assessmentId/prediction" element={<PredictionPage />} />
+          <Route path="/assessments/:assessmentId/understand" element={<UnderstandPage />} />
           <Route path="/assessments/:assessmentId/explanation" element={<ExplanationPage />} />
           <Route path="/assessments/:assessmentId/risk-factors" element={<RiskFactorsPage />} />
           <Route path="/assessments/:assessmentId/outcome" element={<OutcomePage />} />
@@ -67,6 +85,7 @@ export default function App() {
 
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

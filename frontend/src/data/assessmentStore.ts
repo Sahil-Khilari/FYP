@@ -1,58 +1,61 @@
 import { useSyncExternalStore } from "react";
-import type { Assessment } from "../types";
-import { EXAMPLE_ASSESSMENTS } from "./sampleContent";
+import { api } from "../api/client";
+import type { Assessment, AssessmentInput, FieldProvenance, InputSource } from "../types";
 
-// Assessments created in this browser are kept in localStorage. If storage is
-// unavailable (private window, blocked site data) they are kept in memory for
-// the session instead. The built-in examples are always listed after them.
+// The signed-in user's assessments, loaded from the server (which runs the models and stores
+// every result in its database). Pages read them synchronously: AppLayout waits for the first
+// load before showing any page.
 
-const STORAGE_KEY = "ckd-assessment:assessments:v1";
+export interface AssessmentsState {
+  status: "idle" | "loading" | "ready" | "error";
+  list: Assessment[];
+  error: string | null;
+}
+
+let state: AssessmentsState = { status: "idle", list: [], error: null };
 const listeners = new Set<() => void>();
 
-function isAssessment(x: unknown): x is Assessment {
-  const a = x as Assessment;
-  return !!a && typeof a.assessment_id === "string" && typeof a.created_at === "string" && !!a.prediction && typeof a.prediction.stage === "number";
-}
-
-function load(): Assessment[] {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter(isAssessment) : [];
-  } catch {
-    return [];
-  }
-}
-
-function persist(list: Assessment[]) {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-  } catch {
-    // Storage unavailable: the assessment stays available for this session only.
-  }
-}
-
-const byNewest = (a: Assessment, b: Assessment) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
-
-let userAssessments = load();
-let snapshot: Assessment[] = [...userAssessments, ...EXAMPLE_ASSESSMENTS].sort(byNewest);
-
-function publish() {
-  snapshot = [...userAssessments, ...EXAMPLE_ASSESSMENTS].sort(byNewest);
+function set(next: Partial<AssessmentsState>) {
+  state = { ...state, ...next };
   listeners.forEach((l) => l());
 }
 
-export function addAssessment(assessment: Assessment) {
-  userAssessments = [assessment, ...userAssessments];
-  persist(userAssessments);
-  publish();
+export async function loadAssessments() {
+  if (state.status === "loading") return;
+  set({ status: "loading", error: null });
+  try {
+    set({ status: "ready", list: await api<Assessment[]>("/assessments") });
+  } catch (e) {
+    set({ status: "error", error: e instanceof Error ? e.message : "Could not load your assessments." });
+  }
 }
 
-export function clearSavedAssessments() {
-  userAssessments = [];
-  persist(userAssessments);
-  publish();
+export interface NewAssessment {
+  input_source: InputSource;
+  input_data: AssessmentInput;
+  field_provenance?: Partial<Record<keyof AssessmentInput, FieldProvenance>>;
+}
+
+/** Newest report date first, then newest entry (the server's order). */
+export function byReportDate(a: Assessment, b: Assessment): number {
+  return b.report_date.localeCompare(a.report_date) || b.created_at.localeCompare(a.created_at);
+}
+
+/** Sends the values to the server, which runs the models and saves the result. */
+export async function createAssessment(data: NewAssessment): Promise<Assessment> {
+  const saved = await api<Assessment>("/assessments", { body: data });
+  set({ list: [saved, ...state.list].sort(byReportDate) });
+  return saved;
+}
+
+export async function deleteAssessment(id: string) {
+  await api(`/assessments/${encodeURIComponent(id)}`, { method: "DELETE" });
+  set({ list: state.list.filter((a) => a.assessment_id !== id) });
+}
+
+/** Forget everything (on sign-out). */
+export function resetAssessments() {
+  set({ status: "idle", list: [], error: null });
 }
 
 function subscribe(listener: () => void) {
@@ -60,9 +63,13 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener);
 }
 
-/** All assessments, newest first (saved ones and the built-in examples). */
+export function useAssessmentsState(): AssessmentsState {
+  return useSyncExternalStore(subscribe, () => state, () => state);
+}
+
+/** All of the user's assessments, newest report date first. */
 export function useAssessments(): Assessment[] {
-  return useSyncExternalStore(subscribe, () => snapshot, () => snapshot);
+  return useAssessmentsState().list;
 }
 
 export function useAssessment(id: string | undefined): Assessment | undefined {
@@ -70,6 +77,6 @@ export function useAssessment(id: string | undefined): Assessment | undefined {
   return id ? all.find((a) => a.assessment_id === id) : undefined;
 }
 
-export function useLatestAssessment(): Assessment {
+export function useLatestAssessment(): Assessment | undefined {
   return useAssessments()[0];
 }

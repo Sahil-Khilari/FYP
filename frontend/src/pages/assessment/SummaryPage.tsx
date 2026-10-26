@@ -1,20 +1,27 @@
-import type { ReactNode } from "react";
-import { Link, useParams } from "react-router-dom";
-import { CheckCircle2, Download, FileEdit, FileScan, History, Sparkles } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { CheckCircle2, Download, FileEdit, FileScan, History, Sparkles, Trash2 } from "lucide-react";
 import { Card, CardHeader } from "../../components/ui/Card";
 import { Button } from "../../components/ui/Button";
 import { RiskBadge } from "../../components/medical/RiskBadge";
 import { Disclaimer } from "../../components/medical/Disclaimer";
 import { AssessmentTabs } from "../../components/medical/AssessmentTabs";
 import { AssessmentMissing, ExampleBadge } from "../../components/medical/ModelCards";
-import { useAssessment } from "../../data/assessmentStore";
+import { deleteAssessment, useAssessment } from "../../data/assessmentStore";
+import { Alert } from "../../components/ui/Feedback";
+import { errorMessage } from "../../api/client";
 import { RISK_EVENT } from "../../data/riskText";
 import { paths } from "../../routes/paths";
-import { formatDateTime } from "../../utils/format";
+import { stageGroup } from "../../data/clinicalReference";
+import { formatReportDate } from "../../utils/format";
+import { EGFR_UNIT, formatRisk } from "../../utils/format";
 
 export function SummaryPage() {
   const { assessmentId } = useParams<{ assessmentId: string }>();
   const assessment = useAssessment(assessmentId);
+  const navigate = useNavigate();
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState(false);
   if (!assessment) return <AssessmentMissing />;
   const { prediction } = assessment;
   const event = prediction.risk ? RISK_EVENT[prediction.risk.task] : "CKD event";
@@ -26,7 +33,7 @@ export function SummaryPage() {
       </div>
 
       <div className="hidden text-center print:block">
-        <p className="font-display text-lg font-semibold">CKD Assessment Report</p>
+        <p className="font-display text-lg font-semibold">RenalSense CKD Report</p>
         <p className="text-sm">AI-assisted assessment only — not a medical diagnosis.</p>
       </div>
 
@@ -38,7 +45,7 @@ export function SummaryPage() {
         <p className="text-sm text-ink-500">
           {assessment.is_example
             ? "A built-in example patient. Its results are calculated by the same models as a new assessment."
-            : "This assessment is saved in this browser's assessment history."}
+            : "This assessment is saved to your account's assessment history."}
         </p>
       </Card>
 
@@ -60,13 +67,13 @@ export function SummaryPage() {
         />
 
         <dl className="grid grid-cols-2 gap-4 border-y border-ink-100 py-4 sm:grid-cols-3">
-          <SummaryStat label="Date & Time" value={formatDateTime(assessment.created_at)} />
-          <SummaryStat label="Predicted Stage" value={`Stage ${prediction.stage}`} />
+          <SummaryStat label="Report Date" value={formatReportDate(assessment.report_date)} />
+          <SummaryStat label="Predicted Stage" value={stageGroup(prediction.stage).name} />
           <SummaryStat label="Stage Model Agreement" value={prediction.confidence !== undefined ? `${Math.round(prediction.confidence * 100)}%` : "Not provided"} />
-          <SummaryStat label="eGFR" value={prediction.egfr !== undefined ? `${prediction.egfr} mL/min` : "--"} />
+          <SummaryStat label="eGFR" value={prediction.egfr !== undefined ? `${prediction.egfr} ${EGFR_UNIT}` : "--"} />
           <SummaryStat label="Creatinine" value={prediction.creatinine !== undefined ? `${prediction.creatinine} mg/dL` : "--"} />
           <SummaryStat label="Risk Level" value={prediction.risk_level ? <RiskBadge level={prediction.risk_level} /> : "--"} />
-          <SummaryStat label="1-Year Risk" value={prediction.risk ? `${(prediction.risk.probability * 100).toFixed(1)}% (${event})` : "--"} />
+          <SummaryStat label="1-Year Risk" value={prediction.risk ? `${formatRisk(prediction.risk.probability)} (${event})` : "--"} />
         </dl>
 
         <div className="pt-4">
@@ -116,7 +123,30 @@ export function SummaryPage() {
             Start New Assessment
           </Button>
         </Link>
+        <Button
+          variant="danger"
+          fullWidth
+          className="sm:col-span-2"
+          icon={<Trash2 className="h-4 w-4" />}
+          loading={deleting}
+          disabled={deleting}
+          onClick={async () => {
+            if (!window.confirm("Delete this assessment permanently? This cannot be undone.")) return;
+            setDeleteError(null);
+            setDeleting(true);
+            try {
+              await deleteAssessment(assessment.assessment_id);
+              navigate(paths.history, { replace: true });
+            } catch (e) {
+              setDeleteError(errorMessage(e));
+              setDeleting(false);
+            }
+          }}
+        >
+          Delete This Assessment
+        </Button>
       </div>
+      {deleteError && <Alert title="Could not delete the assessment">{deleteError}</Alert>}
 
       <div className="print:hidden">
         <Disclaimer />

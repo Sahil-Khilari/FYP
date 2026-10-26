@@ -1,0 +1,56 @@
+# Full MIMIC-IV v3.1. Everything not listed here comes from synthetic.yaml (and demo.yaml).
+#
+# Train and report:   python -m src.run --config configs/full.yaml
+# Tune:               python -m src.tune --config configs/full.yaml
+#
+# Data: data/mimic-iv-3.1/hosp and data/mimic-iv-3.1/icu (unzipped .csv or .csv.gz).
+# hosp/prescriptions is optional; without it the medication features are left out.
+
+base: synthetic.yaml
+
+data_root: data/mimic-iv-3.1
+processed_dir: data/processed_full
+reports_dir: reports/full
+real_eval_root: null
+
+dataset_description: "MIMIC-IV v3.1, Beth Israel Deaconess Medical Center, 2008-2022 (prescriptions table not used)"
+
+report:
+  title: MIMIC-IV v3.1 results
+  note: "Results on the full MIMIC-IV v3.1 database."
+  file: full_report.md
+
+# Only these models are trained for the full dataset.
+models: [majority_dummy, xgboost, relu_mlp]   # majority_dummy = "always the most common answer" reference
+
+# Tuning for all three tasks, both models (python -m src.tune --config configs/full.yaml).
+tuning:
+  tasks: [A_stage, B_onset, C_progression]
+  xgboost:
+    n_trials: 40
+    cv_folds: 3
+    timeout_minutes: 30
+  relu_mlp:
+    n_trials: 30
+    cv_folds: 3
+    timeout_minutes: 30
+
+# Train on the GPU (NVIDIA, CUDA). Remove these to train on the CPU.
+mlp:
+  device: cuda
+xgboost:
+  device: cuda
+
+# Follow-up (longitudinal) models: python -m src.followup --config configs/full.yaml
+followup:
+  gap_days: 30                  # a follow-up = a kidney test at least 30 days after the previous one
+  max_gap_days: 365             # strict: patients with any longer gap between follow-ups are left out
+  min_followups: 3              # strict: repeated patients only (3 or more follow-ups)
+  min_visits: 2                 # predictions start at a patient's 2nd follow-up
+  max_landmarks_per_patient: 12 # prediction points per patient (chosen at random when there are more)
+  recent_days: 365              # "usual level" = median eGFR of the follow-ups in the last 12 months
+  lab_lookback_days: 365        # other test results count when taken within a year before the visit
+  tuning:                       # Optuna, per task, input set and model
+    n_trials: 25
+    timeout_minutes: 15
+    cv_folds: 3

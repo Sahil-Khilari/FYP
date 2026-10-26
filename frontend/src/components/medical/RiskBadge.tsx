@@ -21,8 +21,8 @@ export function RiskBadge({ level, className }: { level: RiskLevel; className?: 
 export function ProvenanceBadge({ provenance }: { provenance: "manual" | "ocr" | "ocr_edited" }) {
   const map = {
     manual: { label: "Manual Entry", tone: "bg-ink-100 text-ink-600" },
-    ocr: { label: "OCR Extracted", tone: "bg-forest-50 text-forest-700" },
-    ocr_edited: { label: "Manually Edited", tone: "bg-clay-50 text-clay-700" },
+    ocr: { label: "From report", tone: "bg-forest-50 text-forest-700" },
+    ocr_edited: { label: "Edited by you", tone: "bg-clay-50 text-clay-700" },
   } as const;
   const { label, tone } = map[provenance];
   return <span className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium", tone)}>{label}</span>;

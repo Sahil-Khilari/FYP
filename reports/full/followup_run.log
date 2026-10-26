@@ -1,0 +1,168 @@
+Lab results loaded from cache labs_028e785547ae950b.pkl
+Note: hosp/prescriptions not found; its features are left out.
+48614 patients, 474067 follow-ups, 280616 prediction points (1.3 min)
+## B_onset
+
+175886 eligible visits; 97268 left out because the 1-year outcome is unknown. 78618 prediction points from 19178 patients: development 62873 points / 15342 patients, test 15745 points / 3836 patients. Outcome: 14694 positive (18.7%), development 18.7%, test 18.5%.
+    B_onset lab relu_mlp trial 1: F1 0.609 (best 0.609, 2.4 min)
+    B_onset lab relu_mlp trial 2: F1 0.609 (best 0.609, 2.9 min)
+    B_onset lab relu_mlp trial 3: F1 0.606 (best 0.609, 4.9 min)
+    B_onset lab relu_mlp trial 4: F1 0.611 (best 0.611, 7.3 min)
+    B_onset lab relu_mlp trial 5: F1 0.606 (best 0.611, 8.2 min)
+    B_onset lab relu_mlp trial 6: F1 0.610 (best 0.611, 8.9 min)
+    B_onset lab relu_mlp trial 7: F1 0.601 (best 0.611, 10.7 min)
+    B_onset lab relu_mlp trial 8: F1 0.610 (best 0.611, 11.4 min)
+    B_onset lab relu_mlp trial 9: F1 0.605 (best 0.611, 12.3 min)
+    B_onset lab relu_mlp trial 10: F1 0.603 (best 0.611, 15.1 min)
+  B_onset lab relu_mlp: 10 trials, cross-validated F1 0.611
+    untuned: F1 0.611, ROC-AUC 0.876
+    tuned: F1 0.607, ROC-AUC 0.871
+    B_onset lab xgboost trial 1: F1 0.605 (best 0.605, 0.2 min)
+    B_onset lab xgboost trial 2: F1 0.590 (best 0.605, 0.2 min)
+    B_onset lab xgboost trial 3: F1 0.619 (best 0.619, 0.3 min)
+    B_onset lab xgboost trial 4: F1 0.612 (best 0.619, 0.4 min)
+    B_onset lab xgboost trial 5: F1 0.605 (best 0.619, 0.4 min)
+    B_onset lab xgboost trial 6: F1 0.586 (best 0.619, 0.8 min)
+    B_onset lab xgboost trial 7: F1 0.612 (best 0.619, 0.8 min)
+    B_onset lab xgboost trial 8: F1 0.615 (best 0.619, 0.9 min)
+    B_onset lab xgboost trial 9: F1 0.611 (best 0.619, 1.2 min)
+    B_onset lab xgboost trial 10: F1 0.605 (best 0.619, 1.2 min)
+    B_onset lab xgboost trial 11: F1 0.617 (best 0.619, 1.3 min)
+    B_onset lab xgboost trial 12: F1 0.616 (best 0.619, 1.4 min)
+    B_onset lab xgboost trial 13: F1 0.615 (best 0.619, 1.5 min)
+    B_onset lab xgboost trial 14: F1 0.617 (best 0.619, 1.6 min)
+    B_onset lab xgboost trial 15: F1 0.618 (best 0.619, 1.7 min)
+    B_onset lab xgboost trial 16: F1 0.617 (best 0.619, 1.7 min)
+    B_onset lab xgboost trial 17: F1 0.618 (best 0.619, 1.9 min)
+    B_onset lab xgboost trial 18: F1 0.615 (best 0.619, 2.1 min)
+    B_onset lab xgboost trial 19: F1 0.613 (best 0.619, 2.2 min)
+    B_onset lab xgboost trial 20: F1 0.615 (best 0.619, 2.3 min)
+    B_onset lab xgboost trial 21: F1 0.613 (best 0.619, 2.3 min)
+    B_onset lab xgboost trial 22: F1 0.611 (best 0.619, 2.5 min)
+    B_onset lab xgboost trial 23: F1 0.619 (best 0.619, 2.6 min)
+    B_onset lab xgboost trial 24: F1 0.620 (best 0.620, 2.8 min)
+    B_onset lab xgboost trial 25: F1 0.618 (best 0.620, 2.9 min)
+  B_onset lab xgboost: 25 trials, cross-validated F1 0.620
+    untuned: F1 0.608, ROC-AUC 0.876
+    tuned: F1 0.628, ROC-AUC 0.884
+    B_onset website relu_mlp trial 1: F1 0.608 (best 0.608, 3.8 min)
+    B_onset website relu_mlp trial 2: F1 0.604 (best 0.608, 6.5 min)
+    B_onset website relu_mlp trial 3: F1 0.604 (best 0.608, 12.0 min)
+    B_onset website relu_mlp trial 4: F1 0.609 (best 0.609, 17.2 min)
+  B_onset website relu_mlp: 4 trials, cross-validated F1 0.609
+    untuned: F1 0.610, ROC-AUC 0.873
+    tuned: F1 0.605, ROC-AUC 0.875
+    B_onset website xgboost trial 1: F1 0.595 (best 0.595, 0.2 min)
+    B_onset website xgboost trial 2: F1 0.584 (best 0.595, 0.3 min)
+    B_onset website xgboost trial 3: F1 0.615 (best 0.615, 0.4 min)
+    B_onset website xgboost trial 4: F1 0.607 (best 0.615, 0.4 min)
+    B_onset website xgboost trial 5: F1 0.603 (best 0.615, 0.5 min)
+    B_onset website xgboost trial 6: F1 0.570 (best 0.615, 0.8 min)
+    B_onset website xgboost trial 7: F1 0.608 (best 0.615, 0.9 min)
+    B_onset website xgboost trial 8: F1 0.610 (best 0.615, 1.0 min)
+    B_onset website xgboost trial 9: F1 0.606 (best 0.615, 1.3 min)
+    B_onset website xgboost trial 10: F1 0.600 (best 0.615, 1.4 min)
+    B_onset website xgboost trial 11: F1 0.614 (best 0.615, 1.5 min)
+    B_onset website xgboost trial 12: F1 0.613 (best 0.615, 1.5 min)
+    B_onset website xgboost trial 13: F1 0.612 (best 0.615, 1.6 min)
+    B_onset website xgboost trial 14: F1 0.615 (best 0.615, 1.7 min)
+    B_onset website xgboost trial 15: F1 0.615 (best 0.615, 1.8 min)
+    B_onset website xgboost trial 16: F1 0.613 (best 0.615, 1.9 min)
+    B_onset website xgboost trial 17: F1 0.615 (best 0.615, 2.0 min)
+    B_onset website xgboost trial 18: F1 0.614 (best 0.615, 2.1 min)
+    B_onset website xgboost trial 19: F1 0.609 (best 0.615, 2.2 min)
+    B_onset website xgboost trial 20: F1 0.594 (best 0.615, 2.4 min)
+    B_onset website xgboost trial 21: F1 0.616 (best 0.616, 2.5 min)
+    B_onset website xgboost trial 22: F1 0.616 (best 0.616, 2.7 min)
+    B_onset website xgboost trial 23: F1 0.616 (best 0.616, 2.9 min)
+    B_onset website xgboost trial 24: F1 0.615 (best 0.616, 3.1 min)
+    B_onset website xgboost trial 25: F1 0.612 (best 0.616, 3.3 min)
+  B_onset website xgboost: 25 trials, cross-validated F1 0.616
+    untuned: F1 0.602, ROC-AUC 0.871
+    tuned: F1 0.612, ROC-AUC 0.879
+## C_progression
+
+86170 eligible visits; 26162 left out because the 1-year outcome is unknown. 60008 prediction points from 11011 patients: development 47862 points / 8808 patients, test 12146 points / 2203 patients. Outcome: 8464 positive (14.1%), development 14.3%, test 13.4%.
+    C_progression lab relu_mlp trial 1: F1 0.533 (best 0.533, 1.3 min)
+    C_progression lab relu_mlp trial 2: F1 0.536 (best 0.536, 1.6 min)
+    C_progression lab relu_mlp trial 3: F1 0.535 (best 0.536, 3.1 min)
+    C_progression lab relu_mlp trial 4: F1 0.544 (best 0.544, 4.4 min)
+    C_progression lab relu_mlp trial 5: F1 0.536 (best 0.544, 5.1 min)
+    C_progression lab relu_mlp trial 6: F1 0.536 (best 0.544, 5.7 min)
+    C_progression lab relu_mlp trial 7: F1 0.540 (best 0.544, 6.5 min)
+    C_progression lab relu_mlp trial 8: F1 0.542 (best 0.544, 6.9 min)
+    C_progression lab relu_mlp trial 9: F1 0.538 (best 0.544, 7.5 min)
+    C_progression lab relu_mlp trial 10: F1 0.536 (best 0.544, 9.4 min)
+    C_progression lab relu_mlp trial 11: F1 0.538 (best 0.544, 10.1 min)
+    C_progression lab relu_mlp trial 12: F1 0.511 (best 0.544, 10.5 min)
+    C_progression lab relu_mlp trial 13: F1 0.543 (best 0.544, 11.3 min)
+    C_progression lab relu_mlp trial 14: F1 0.543 (best 0.544, 11.9 min)
+    C_progression lab relu_mlp trial 15: F1 0.544 (best 0.544, 13.2 min)
+    C_progression lab relu_mlp trial 16: F1 0.542 (best 0.544, 16.1 min)
+  C_progression lab relu_mlp: 16 trials, cross-validated F1 0.544
+    untuned: F1 0.522, ROC-AUC 0.844
+    tuned: F1 0.524, ROC-AUC 0.845
+    C_progression lab xgboost trial 1: F1 0.533 (best 0.533, 0.1 min)
+    C_progression lab xgboost trial 2: F1 0.513 (best 0.533, 0.2 min)
+    C_progression lab xgboost trial 3: F1 0.545 (best 0.545, 0.3 min)
+    C_progression lab xgboost trial 4: F1 0.541 (best 0.545, 0.3 min)
+    C_progression lab xgboost trial 5: F1 0.542 (best 0.545, 0.4 min)
+    C_progression lab xgboost trial 6: F1 0.497 (best 0.545, 0.7 min)
+    C_progression lab xgboost trial 7: F1 0.529 (best 0.545, 0.7 min)
+    C_progression lab xgboost trial 8: F1 0.543 (best 0.545, 0.8 min)
+    C_progression lab xgboost trial 9: F1 0.535 (best 0.545, 1.1 min)
+    C_progression lab xgboost trial 10: F1 0.523 (best 0.545, 1.1 min)
+    C_progression lab xgboost trial 11: F1 0.545 (best 0.545, 1.2 min)
+    C_progression lab xgboost trial 12: F1 0.545 (best 0.545, 1.2 min)
+    C_progression lab xgboost trial 13: F1 0.544 (best 0.545, 1.3 min)
+    C_progression lab xgboost trial 14: F1 0.540 (best 0.545, 1.4 min)
+    C_progression lab xgboost trial 15: F1 0.544 (best 0.545, 1.5 min)
+    C_progression lab xgboost trial 16: F1 0.545 (best 0.545, 1.5 min)
+    C_progression lab xgboost trial 17: F1 0.542 (best 0.545, 1.6 min)
+    C_progression lab xgboost trial 18: F1 0.541 (best 0.545, 1.7 min)
+    C_progression lab xgboost trial 19: F1 0.544 (best 0.545, 1.8 min)
+    C_progression lab xgboost trial 20: F1 0.536 (best 0.545, 1.8 min)
+    C_progression lab xgboost trial 21: F1 0.539 (best 0.545, 1.8 min)
+    C_progression lab xgboost trial 22: F1 0.543 (best 0.545, 1.9 min)
+    C_progression lab xgboost trial 23: F1 0.543 (best 0.545, 2.0 min)
+    C_progression lab xgboost trial 24: F1 0.542 (best 0.545, 2.1 min)
+    C_progression lab xgboost trial 25: F1 0.546 (best 0.546, 2.1 min)
+  C_progression lab xgboost: 25 trials, cross-validated F1 0.546
+    untuned: F1 0.519, ROC-AUC 0.846
+    tuned: F1 0.531, ROC-AUC 0.853
+    C_progression website relu_mlp trial 1: F1 0.541 (best 0.541, 4.1 min)
+    C_progression website relu_mlp trial 2: F1 0.508 (best 0.541, 6.2 min)
+    C_progression website relu_mlp trial 3: F1 0.530 (best 0.541, 11.7 min)
+    C_progression website relu_mlp trial 4: F1 0.540 (best 0.541, 16.3 min)
+  C_progression website relu_mlp: 4 trials, cross-validated F1 0.541
+    untuned: F1 0.517, ROC-AUC 0.834
+    tuned: F1 0.519, ROC-AUC 0.840
+    C_progression website xgboost trial 1: F1 0.516 (best 0.516, 0.2 min)
+    C_progression website xgboost trial 2: F1 0.505 (best 0.516, 0.2 min)
+    C_progression website xgboost trial 3: F1 0.541 (best 0.541, 0.3 min)
+    C_progression website xgboost trial 4: F1 0.536 (best 0.541, 0.4 min)
+    C_progression website xgboost trial 5: F1 0.536 (best 0.541, 0.4 min)
+    C_progression website xgboost trial 6: F1 0.483 (best 0.541, 0.7 min)
+    C_progression website xgboost trial 7: F1 0.525 (best 0.541, 0.8 min)
+    C_progression website xgboost trial 8: F1 0.540 (best 0.541, 0.9 min)
+    C_progression website xgboost trial 9: F1 0.525 (best 0.541, 1.1 min)
+    C_progression website xgboost trial 10: F1 0.518 (best 0.541, 1.2 min)
+    C_progression website xgboost trial 11: F1 0.539 (best 0.541, 1.2 min)
+    C_progression website xgboost trial 12: F1 0.536 (best 0.541, 1.3 min)
+    C_progression website xgboost trial 13: F1 0.539 (best 0.541, 1.4 min)
+    C_progression website xgboost trial 14: F1 0.540 (best 0.541, 1.6 min)
+    C_progression website xgboost trial 15: F1 0.534 (best 0.541, 1.8 min)
+    C_progression website xgboost trial 16: F1 0.537 (best 0.541, 1.9 min)
+    C_progression website xgboost trial 17: F1 0.540 (best 0.541, 2.1 min)
+    C_progression website xgboost trial 18: F1 0.539 (best 0.541, 2.3 min)
+    C_progression website xgboost trial 19: F1 0.542 (best 0.542, 2.4 min)
+    C_progression website xgboost trial 20: F1 0.543 (best 0.543, 2.5 min)
+    C_progression website xgboost trial 21: F1 0.542 (best 0.543, 2.6 min)
+    C_progression website xgboost trial 22: F1 0.543 (best 0.543, 2.7 min)
+    C_progression website xgboost trial 23: F1 0.542 (best 0.543, 2.8 min)
+    C_progression website xgboost trial 24: F1 0.542 (best 0.543, 2.9 min)
+    C_progression website xgboost trial 25: F1 0.536 (best 0.543, 3.1 min)
+  C_progression website xgboost: 25 trials, cross-validated F1 0.543
+    untuned: F1 0.519, ROC-AUC 0.844
+    tuned: F1 0.527, ROC-AUC 0.848
+Written to C:\Users\khila\OneDrive\Desktop\FYP\reports\full\followup and C:\Users\khila\OneDrive\Desktop\FYP\models\followup (113.1 min)

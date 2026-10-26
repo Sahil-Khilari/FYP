@@ -1,12 +1,14 @@
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { Assessment } from "../../types";
-import { formatDate } from "../../utils/format";
+import { byReportDate } from "../../data/assessmentStore";
+import { formatReportDate } from "../../utils/format";
 
 export function EgfrTrendChart({ assessments }: { assessments: Assessment[] }) {
+  // Oldest report first, by the date of the blood test (not when it was entered).
   const data = [...assessments]
-    .sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())
+    .sort((a, b) => byReportDate(b, a))
     .map((a) => ({
-      date: formatDate(a.created_at),
+      date: formatReportDate(a.report_date),
       egfr: a.prediction.egfr ?? null,
       stage: a.prediction.stage,
     }));
@@ -16,7 +18,14 @@ export function EgfrTrendChart({ assessments }: { assessments: Assessment[] }) {
       <ResponsiveContainer>
         <LineChart data={data} margin={{ top: 8, right: 16, left: -12, bottom: 4 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="var(--color-ink-100)" vertical={false} />
-          <XAxis dataKey="date" tick={{ fontSize: 11, fill: "var(--color-ink-400)" }} axisLine={false} tickLine={false} />
+          <XAxis
+            dataKey="date"
+            tick={{ fontSize: 11, fill: "var(--color-ink-400)" }}
+            axisLine={false}
+            tickLine={false}
+            interval="preserveStartEnd"
+            padding={{ left: 24, right: 24 }}
+          />
           <YAxis tick={{ fontSize: 11, fill: "var(--color-ink-400)" }} axisLine={false} tickLine={false} width={36} />
           <Tooltip
             formatter={(value) => [`${value} mL/min/1.73m²`, "eGFR"]}
@@ -29,7 +38,7 @@ export function EgfrTrendChart({ assessments }: { assessments: Assessment[] }) {
             }}
           />
           <Line
-            type="monotone"
+            type="linear"
             dataKey="egfr"
             stroke="var(--color-forest-600)"
             strokeWidth={2.5}

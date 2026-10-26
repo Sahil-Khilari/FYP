@@ -1,19 +1,52 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Eye, FileEdit, FileScan, GitCompareArrows } from "lucide-react";
+import { ClipboardEdit, Eye, FileEdit, FileScan, GitCompareArrows, Trash2 } from "lucide-react";
 import { Card, CardHeader } from "../../components/ui/Card";
 import { Button } from "../../components/ui/Button";
 import { RiskBadge } from "../../components/medical/RiskBadge";
 import { EgfrTrendChart } from "../../components/charts/EgfrTrendChart";
-import { ExampleBadge } from "../../components/medical/ModelCards";
-import { useAssessments } from "../../data/assessmentStore";
+import { Alert, EmptyState } from "../../components/ui/Feedback";
+import { deleteAssessment, useAssessments } from "../../data/assessmentStore";
+import { errorMessage } from "../../api/client";
 import { paths } from "../../routes/paths";
-import { formatDate } from "../../utils/format";
+import { stageGroup } from "../../data/clinicalReference";
+import { formatDateTime, formatReportDate, formatRisk } from "../../utils/format";
 
 export function HistoryPage() {
   const assessments = useAssessments();
   const [selected, setSelected] = useState<string[]>([]);
+  const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
+
+  async function remove(id: string) {
+    if (!window.confirm("Delete this assessment permanently?")) return;
+    setError(null);
+    try {
+      await deleteAssessment(id);
+      setSelected((prev) => prev.filter((x) => x !== id));
+    } catch (e) {
+      setError(errorMessage(e));
+    }
+  }
+
+  if (assessments.length === 0) {
+    return (
+      <div className="space-y-6">
+        <div className="rise-in">
+          <p className="text-xs font-semibold uppercase tracking-wide text-forest-600">Assessment History</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold text-ink-900">Your Assessment History</h1>
+        </div>
+        <Card>
+          <EmptyState title="No assessments yet" description="Your saved assessments will appear here, newest first." />
+          <div className="mt-2 flex justify-center">
+            <Link to={paths.newAssessment}>
+              <Button icon={<ClipboardEdit className="h-4 w-4" />}>Start an Assessment</Button>
+            </Link>
+          </div>
+        </Card>
+      </div>
+    );
+  }
 
   function toggleSelected(id: string) {
     setSelected((prev) => {
@@ -29,7 +62,7 @@ export function HistoryPage() {
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-forest-600">Assessment History</p>
           <h1 className="font-display mt-1 text-2xl font-semibold text-ink-900">Your Assessment History</h1>
-          <p className="mt-1 text-sm text-ink-500">Every assessment saved in this browser, newest first, followed by the built-in example patients.</p>
+          <p className="mt-1 text-sm text-ink-500">Every assessment saved to your account, newest first.</p>
         </div>
         {assessments.length > 1 && (
           <Button
@@ -42,6 +75,8 @@ export function HistoryPage() {
           </Button>
         )}
       </div>
+
+      {error && <Alert title="Could not delete the assessment">{error}</Alert>}
 
       <Card className="rise-in">
         <CardHeader title="eGFR Trend" subtitle="Tracked across all of your assessments over time." />
@@ -67,7 +102,7 @@ export function HistoryPage() {
                 <th className="px-3 py-3">Creatinine</th>
                 <th className="px-3 py-3">Risk Level</th>
                 <th className="px-3 py-3">1-Year Risk</th>
-                <th className="px-3 py-3 text-right sm:pr-6">View</th>
+                <th className="px-3 py-3 text-right sm:pr-6">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-ink-100">
@@ -81,18 +116,18 @@ export function HistoryPage() {
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => toggleSelected(a.assessment_id)}
-                          aria-label={`Select assessment from ${formatDate(a.created_at)} to compare`}
+                          aria-label={`Select report of ${formatReportDate(a.report_date)} to compare`}
                           className="h-4 w-4 rounded border-ink-300 accent-forest-600"
                         />
                       </td>
                     )}
                     <td className={`whitespace-nowrap py-3.5 text-ink-700 ${assessments.length > 1 ? "px-3" : "px-5 sm:px-6"}`}>
-                      {formatDate(a.created_at)}
+                      {formatReportDate(a.report_date)}
+                      <span className="block text-[11px] text-ink-400">entered {formatDateTime(a.created_at)}</span>
                     </td>
                     <td className="whitespace-nowrap px-3 py-3.5 font-mono text-xs text-ink-400">
                       <span className="inline-flex items-center gap-2">
                         {a.assessment_id}
-                        {a.is_example && <ExampleBadge />}
                       </span>
                     </td>
                     <td className="whitespace-nowrap px-3 py-3.5">
@@ -101,12 +136,12 @@ export function HistoryPage() {
                         {a.input_source === "manual" ? "Manual" : "OCR"}
                       </span>
                     </td>
-                    <td className="whitespace-nowrap px-3 py-3.5 font-semibold text-ink-800">Stage {a.prediction.stage}</td>
+                    <td className="whitespace-nowrap px-3 py-3.5 font-semibold text-ink-800">{stageGroup(a.prediction.stage).name}</td>
                     <td className="whitespace-nowrap px-3 py-3.5 text-ink-600">{a.prediction.egfr ?? "--"}</td>
                     <td className="whitespace-nowrap px-3 py-3.5 text-ink-600">{a.prediction.creatinine ?? "--"}</td>
                     <td className="whitespace-nowrap px-3 py-3.5">{a.prediction.risk_level ? <RiskBadge level={a.prediction.risk_level} /> : "--"}</td>
                     <td className="whitespace-nowrap px-3 py-3.5 text-ink-600">
-                      {a.prediction.risk ? `${(a.prediction.risk.probability * 100).toFixed(1)}%` : "--"}
+                      {a.prediction.risk ? formatRisk(a.prediction.risk.probability) : "--"}
                     </td>
                     <td className="whitespace-nowrap px-3 py-3.5 text-right sm:pr-6">
                       <Link
@@ -115,6 +150,14 @@ export function HistoryPage() {
                       >
                         <Eye className="h-3.5 w-3.5" /> View
                       </Link>
+                      <button
+                        type="button"
+                        onClick={() => void remove(a.assessment_id)}
+                        aria-label={`Delete assessment ${a.assessment_id}`}
+                        className="ml-1 inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-clay-700 hover:bg-clay-50"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" /> Delete
+                      </button>
                     </td>
                   </tr>
                 );

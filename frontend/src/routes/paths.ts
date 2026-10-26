@@ -3,6 +3,7 @@ export const paths = {
   login: "/login",
   signup: "/signup",
   forgotPassword: "/forgot-password",
+  resetPassword: "/reset-password",
 
   dashboard: "/dashboard",
   newAssessment: "/assessment/new",
@@ -11,6 +12,7 @@ export const paths = {
   ocrReview: "/assessment/new/review",
 
   prediction: (id: string) => `/assessments/${id}/prediction`,
+  understand: (id: string) => `/assessments/${id}/understand`,
   explanation: (id: string) => `/assessments/${id}/explanation`,
   riskFactors: (id: string) => `/assessments/${id}/risk-factors`,
   outcome: (id: string) => `/assessments/${id}/outcome`,

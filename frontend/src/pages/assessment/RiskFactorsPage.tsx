@@ -10,6 +10,7 @@ import { useAssessment } from "../../data/assessmentStore";
 import { RISK_EVENT } from "../../data/riskText";
 import type { FeatureImportance } from "../../types";
 import { cn } from "../../utils/cn";
+import { PLAIN_FACTORS, surprisingNote } from "../../data/plainLanguage";
 
 const DIRECTION_META: Record<NonNullable<FeatureImportance["direction"]>, { label: string; icon: typeof ArrowUpRight; className: string }> = {
   increases_risk: { label: "Increases risk", icon: ArrowUpRight, className: "text-clay-700 bg-clay-50" },
@@ -32,8 +33,8 @@ export function RiskFactorsPage() {
         <p className="text-xs font-semibold uppercase tracking-wide text-forest-600">Risk Factors</p>
         <h1 className="font-display mt-1 text-2xl font-semibold text-ink-900">Factors Influencing Your Prediction</h1>
         <p className="mt-1 text-sm text-ink-500">
-          How much each entered value changes this assessment&apos;s estimated 1-year {event} risk. Each value was removed (or a yes/no
-          answer reversed) and the risk recalculated by the model.
+          How much each entered value moves this assessment&apos;s estimated 1-year {event} risk, compared with a typical patient
+          the model learned from. Calculated with SHAP: exact Shapley values over all combinations of the entered values.
         </p>
       </div>
 
@@ -46,7 +47,10 @@ export function RiskFactorsPage() {
       ) : (
         <>
           <Card className="rise-in">
-            <CardHeader title="Relative Model Impact" subtitle={`Share of the total change in estimated ${event} risk; higher bars mean a stronger influence.`} />
+            <CardHeader
+              title="SHAP Contributions"
+              subtitle={`Change in the estimated ${event} risk, in percentage points, compared with a typical patient. Right raises it, left lowers it.`}
+            />
             <FeatureImportanceChart data={featureImportance} />
           </Card>
 
@@ -82,9 +86,17 @@ export function RiskFactorsPage() {
                           style={{ width: `${Math.round(f.importance * 100)}%` }}
                         />
                       </div>
-                      <p className="mt-1 text-xs text-ink-400">{Math.round(f.importance * 100)}% model impact</p>
+                      <p className="mt-1 text-xs text-ink-400">
+                        {Math.round(f.importance * 100)}% of the total impact
+                        {f.contribution !== undefined && ` · ${f.contribution >= 0 ? "+" : "−"}${Math.abs(f.contribution * 100).toFixed(1)} points`}
+                      </p>
                     </div>
                     {f.explanation && <p className="mt-3 text-xs leading-relaxed text-ink-500">{f.explanation}</p>}
+                    {(() => {
+                      const reading = PLAIN_FACTORS[f.key ?? ""]?.reading?.(assessment.input_data, assessment.prediction.egfr ?? 0) ?? null;
+                      const note = surprisingNote(f, reading);
+                      return note && <p className="mt-2 rounded-lg bg-amber-50 p-2.5 text-xs leading-relaxed text-amber-800 dark:bg-amber-900/30 dark:text-amber-200">{note}</p>;
+                    })()}
                   </Card>
                 );
               })}

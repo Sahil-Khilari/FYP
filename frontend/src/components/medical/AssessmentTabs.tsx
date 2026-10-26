@@ -5,6 +5,7 @@ import { cn } from "../../utils/cn";
 export function AssessmentTabs({ assessmentId }: { assessmentId: string }) {
   const tabs = [
     { label: "Prediction", to: paths.prediction(assessmentId) },
+    { label: "Understand My Results", to: paths.understand(assessmentId) },
     { label: "Explanation", to: paths.explanation(assessmentId) },
     { label: "Risk Factors", to: paths.riskFactors(assessmentId) },
     { label: "Outcome", to: paths.outcome(assessmentId) },
@@ -12,7 +13,7 @@ export function AssessmentTabs({ assessmentId }: { assessmentId: string }) {
   ];
 
   return (
-    <div className="scrollbar-thin -mx-1 flex gap-1 overflow-x-auto border-b border-ink-200 px-1">
+    <div className="scrollbar-thin -mx-1 flex gap-1 overflow-x-auto overflow-y-hidden border-b border-ink-200 px-1">
       {tabs.map((tab) => (
         <NavLink
           key={tab.label}

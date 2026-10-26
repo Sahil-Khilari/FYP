@@ -82,6 +82,8 @@ def plot_calibration(pooled_proba, y, title, path, n_bins=5):
     ax.plot([0, 1], [0, 1], color=TEXT_SECONDARY, lw=1, ls="--", label="perfect calibration")
     edges = np.linspace(0, 1, n_bins + 1)
     for model, color in MODEL_COLORS.items():
+        if model not in pooled_proba:
+            continue
         proba = pooled_proba[model]
         if n_classes == 2:
             predicted, actual = proba[:, 1], (y == 1).astype(float)

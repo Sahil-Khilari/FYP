@@ -1,5 +1,5 @@
 {
-  "name": "ckd-ui",
+  "name": "renalsense",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -7,8 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview",
-    "verify:model": "node --experimental-strip-types --no-warnings scripts/verify-model.ts"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",

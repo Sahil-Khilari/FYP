@@ -1,18 +1,24 @@
 import type { FieldDefinition } from "../../data/clinicalReference";
 import type { AssessmentInput } from "../../types";
 import { FormField, Select, TextInput, ToggleGroup } from "../ui/FormField";
+import { todayIso } from "../../utils/format";
 
 export function MedicalInputField({
   def,
   value,
   error,
   onChange,
+  calculated,
 }: {
   def: FieldDefinition;
   value: AssessmentInput[keyof AssessmentInput];
   error?: string;
   onChange: (value: AssessmentInput[keyof AssessmentInput]) => void;
+  /** Value derived from other fields, shown while this field is left empty. */
+  calculated?: number | null;
 }) {
+  const empty = value === null || value === undefined;
+  const showCalculated = empty && calculated !== null && calculated !== undefined;
   return (
     <FormField
       label={def.label}
@@ -31,7 +37,8 @@ export function MedicalInputField({
           min={def.min}
           max={def.max}
           invalid={!!error}
-          placeholder={def.referenceRange ? `Normal: ${def.referenceRange}` : "Enter value"}
+          placeholder={showCalculated ? `${calculated} (calculated)` : def.referenceRange ? `Normal: ${def.referenceRange}` : def.unit ? `In ${def.unit}` : undefined}
+          aria-describedby={error ? `${def.key}-error` : undefined}
           value={value === null || value === undefined ? "" : String(value)}
           onChange={(e) => onChange(e.target.value === "" ? null : Number(e.target.value))}
         />
@@ -55,8 +62,26 @@ export function MedicalInputField({
         </Select>
       )}
 
+      {def.type === "date" && (
+        <TextInput
+          id={def.key}
+          type="date"
+          max={todayIso()}
+          invalid={!!error}
+          aria-describedby={error ? `${def.key}-error` : undefined}
+          value={(value as string | null) ?? ""}
+          onChange={(e) => onChange(e.target.value || null)}
+        />
+      )}
+
       {def.type === "boolean" && (
-        <ToggleGroup value={(value as boolean | null) ?? null} onChange={(v) => onChange(v)} />
+        <ToggleGroup id={def.key} label={def.label} value={(value as boolean | null) ?? null} onChange={(v) => onChange(v)} />
+      )}
+
+      {showCalculated && (
+        <p className="mt-1 text-xs font-medium text-forest-700">
+          Calculated: {calculated} {def.unit} (from creatinine, age and sex)
+        </p>
       )}
 
       {def.referenceRange && def.type === "number" && (
