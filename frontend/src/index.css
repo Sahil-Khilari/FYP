@@ -41,8 +41,10 @@
   --color-clay-800: #602f19;
   --color-clay-900: #4c2716;
 
-  --color-surface: #faf7f2;
-  --color-surface-raised: #fffefb;
+  /* Light mode is cream rather than white: page, cards/panels, and form fields (lightest) */
+  --color-surface: #f7f1e3;
+  --color-surface-raised: #fdf8ec;
+  --color-surface-field: #fffcf4;
 
   --color-risk-low: #21654a;
   --color-risk-low-bg: #eaf3ee;
@@ -73,6 +75,7 @@ html.dark {
 .dark {
   --color-surface: #12281f;
   --color-surface-raised: #1a3a2c;
+  --color-surface-field: #1a3a2c;
 
   --color-ink-900: #f5efe0;
   --color-ink-800: #ece3cd;
@@ -233,6 +236,7 @@ body {
     color-scheme: light;
     --color-surface: #ffffff;
     --color-surface-raised: #ffffff;
+    --color-surface-field: #ffffff;
     --color-ink-900: #201c18;
     --color-ink-800: #2e2924;
     --color-ink-700: #443d33;
