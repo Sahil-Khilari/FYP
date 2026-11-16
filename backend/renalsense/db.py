@@ -70,7 +70,10 @@ class Assessment(Base):
 def make_engine(url: str = config.DATABASE_URL):
     if url.startswith("sqlite:///") and ":memory:" not in url:
         Path(url[len("sqlite:///"):]).parent.mkdir(parents=True, exist_ok=True)
-    engine = create_engine(url, connect_args={"check_same_thread": False} if url.startswith("sqlite") else {})
+    if url.startswith("sqlite"):
+        engine = create_engine(url, connect_args={"check_same_thread": False})
+    else:  # hosted databases close idle connections: check each one before use
+        engine = create_engine(url, pool_pre_ping=True, pool_recycle=300)
     if url.startswith("sqlite"):
         @event.listens_for(engine, "connect")
         def _sqlite_pragmas(conn, _record):
