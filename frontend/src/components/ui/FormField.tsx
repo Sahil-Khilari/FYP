@@ -54,7 +54,7 @@ export function TextInput({
   return (
     <input
       className={cn(
-        "w-full rounded-lg border bg-white dark:bg-surface-raised px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-500/30",
+        "w-full rounded-lg border bg-surface-field dark:bg-surface-raised px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-500/30",
         invalid ? "border-clay-400 focus:border-clay-500" : "border-ink-300 focus:border-forest-500",
         className,
       )}
@@ -72,7 +72,7 @@ export function Select({
   return (
     <select
       className={cn(
-        "w-full rounded-lg border bg-white dark:bg-surface-raised px-3.5 py-2.5 text-sm text-ink-900 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-500/30",
+        "w-full rounded-lg border bg-surface-field dark:bg-surface-raised px-3.5 py-2.5 text-sm text-ink-900 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-500/30",
         invalid ? "border-clay-400 focus:border-clay-500" : "border-ink-300 focus:border-forest-500",
         className,
       )}
@@ -111,7 +111,7 @@ export function ToggleGroup({
           onClick={() => onChange(opt.val)}
           className={cn(
             "rounded-md px-4 py-1.5 text-sm font-medium transition-colors",
-            value === opt.val ? "bg-white dark:bg-surface-raised text-forest-700 shadow-sm" : "text-ink-500 hover:text-ink-700",
+            value === opt.val ? "bg-surface-field dark:bg-surface-raised text-forest-700 shadow-sm" : "text-ink-500 hover:text-ink-700",
           )}
         >
           {opt.label}
