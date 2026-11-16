@@ -1,0 +1,15 @@
+# Render blueprint: one free web service (website + API + models), built from the Dockerfile.
+# The database is a hosted PostgreSQL (e.g. Neon): put its address in RENALSENSE_DATABASE_URL.
+services:
+  - type: web
+    name: renalsense
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: RENALSENSE_SECURE_COOKIES
+        value: "1"
+      - key: RENALSENSE_DATABASE_URL
+        sync: false
+      - key: RENALSENSE_PUBLIC_URL
+        sync: false
