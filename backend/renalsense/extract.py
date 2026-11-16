@@ -13,7 +13,9 @@
 from __future__ import annotations
 
 import io
+import os
 import re
+import threading
 from dataclasses import dataclass, field
 from typing import Callable
 
@@ -89,13 +91,17 @@ class ExtractionError(ValueError):
 # ----------------------------------------------------------------------------- reading text
 
 _ocr = None
+# Longest image side given to OCR. An A4 scan read at 2000 px needs about 690 MB of memory, at
+# 1024 px about 330 MB, and the sample reports are read the same; the free hosting plan has 512 MB.
+OCR_MAX_SIDE = int(os.environ.get("RENALSENSE_OCR_MAX_SIDE", "1024"))
+_ocr_lock = threading.Lock()  # one OCR at a time, so memory use stays bounded
 
 
 def _ocr_engine():
     global _ocr
     if _ocr is None:
         from rapidocr_onnxruntime import RapidOCR  # loaded on first use (about a second)
-        _ocr = RapidOCR()
+        _ocr = RapidOCR(max_side_len=OCR_MAX_SIDE)
     return _ocr
 
 
@@ -104,13 +110,15 @@ def ocr_lines(image_bytes: bytes) -> list[Line]:
     import numpy as np
     from PIL import Image, ImageOps
 
-    try:
-        img = ImageOps.exif_transpose(Image.open(io.BytesIO(image_bytes))).convert("RGB")
-    except Exception as exc:  # noqa: BLE001 - any decoding error means an unreadable image
-        raise ExtractionError("The image could not be opened.") from exc
-    if max(img.size) > 3000:
-        img.thumbnail((3000, 3000))
-    result, _ = _ocr_engine()(np.asarray(img)[:, :, ::-1])  # RapidOCR expects BGR
+    with _ocr_lock:
+        try:
+            img = ImageOps.exif_transpose(Image.open(io.BytesIO(image_bytes))).convert("RGB")
+        except Exception as exc:  # noqa: BLE001 - any decoding error means an unreadable image
+            raise ExtractionError("The image could not be opened.") from exc
+        if max(img.size) > OCR_MAX_SIDE:
+            img.thumbnail((OCR_MAX_SIDE, OCR_MAX_SIDE))
+        result, _ = _ocr_engine()(np.asarray(img)[:, :, ::-1])  # RapidOCR expects BGR
+        del img
     boxes = []
     for box, text, conf in result or []:
         ys = [p[1] for p in box]
