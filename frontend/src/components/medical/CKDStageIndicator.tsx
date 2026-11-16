@@ -41,7 +41,7 @@ export function CKDStageIndicator({ stage, compact = false }: { stage: CKDStage;
                   ? cn(COLORS[g.index].active, "scale-110 text-white")
                   : g.index < current
                     ? cn(COLORS[g.index].active, "text-white")
-                    : "bg-white text-ink-400 ring-1 ring-inset ring-ink-300 dark:bg-ink-100",
+                    : "bg-surface-field text-ink-400 ring-1 ring-inset ring-ink-300 dark:bg-ink-100",
               )}
               style={g.index === current ? { boxShadow: `0 0 0 5px ${COLORS[g.index].ring}` } : undefined}
             >
