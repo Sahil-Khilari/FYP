@@ -12,7 +12,8 @@ RUN npm run build
 
 # 2) Server
 FROM python:3.11-slim
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+# MALLOC_ARENA_MAX keeps memory use down when OCR runs in a worker thread (free plan: 512 MB)
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 MALLOC_ARENA_MAX=2
 # libGL / glib are needed by OpenCV, which the report reader (OCR) uses
 RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*
