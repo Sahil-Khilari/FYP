@@ -65,8 +65,9 @@ function ResultsTable({ task, multiclass }: { task: TaskMetrics; multiclass: boo
 
 function Figure({ src, caption, className }: { src: string; caption: string; className?: string }) {
   return (
-    <figure className={`rounded-lg border border-ink-100 bg-white p-3 ${className ?? ""}`}>
-      <img src={src} alt={caption} loading="lazy" className="mx-auto w-full" />
+    <figure className={`rounded-lg border border-ink-100 bg-surface-field p-3 dark:bg-white ${className ?? ""}`}>
+      {/* multiply blends the plots' white background into the cream card (light mode only) */}
+      <img src={src} alt={caption} loading="lazy" className="mx-auto w-full mix-blend-multiply dark:mix-blend-normal" />
       <figcaption className="mt-2 text-center text-xs text-ink-500">{caption}</figcaption>
     </figure>
   );
