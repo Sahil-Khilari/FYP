@@ -20,7 +20,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 const variantClasses: Record<Variant, string> = {
   primary: "bg-forest-700 text-white hover:bg-forest-800 shadow-sm shadow-forest-800/20 disabled:bg-forest-300 dark:bg-forest-500 dark:hover:bg-forest-400 dark:disabled:bg-forest-800",
   secondary: "bg-clay-600 text-white hover:bg-clay-700 shadow-sm shadow-clay-700/20 disabled:bg-clay-300 dark:bg-clay-500 dark:hover:bg-clay-400 dark:disabled:bg-clay-800",
-  outline: "border border-ink-300 text-ink-700 bg-white hover:border-ink-400 hover:bg-ink-50 disabled:text-ink-300 dark:bg-surface-raised",
+  outline: "border border-ink-300 text-ink-700 bg-surface-field hover:border-ink-400 hover:bg-ink-50 disabled:text-ink-300 dark:bg-surface-raised",
   ghost: "text-ink-600 hover:bg-ink-100 disabled:text-ink-300",
   danger: "bg-[#9c3131] text-white hover:bg-[#832727] disabled:bg-[#c98f8f] dark:bg-[#c24747] dark:hover:bg-[#a83c3c] dark:disabled:bg-[#5c3535]",
 };
