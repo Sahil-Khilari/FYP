@@ -30,6 +30,7 @@ from fastapi import Body, Cookie, Depends, FastAPI, File, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
 from sqlalchemy import select
 from sqlalchemy.orm import Session as DbSession
 
@@ -281,7 +282,8 @@ def create_app(database_url: str = config.DATABASE_URL, models_path=config.MODEL
         if not data:
             raise HTTPException(400, "The file is empty.")
         try:
-            return extract_report(data, file.filename or "")
+            # OCR takes seconds of CPU: run it off the event loop so other requests are still answered
+            return await run_in_threadpool(extract_report, data, file.filename or "")
         except ExtractionError as exc:
             raise HTTPException(422, str(exc)) from exc
 
